@@ -2139,6 +2139,9 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
    </div>
    </fieldset>
    <button class="btn g" type="submit" id="dn-go" style="width:100%;min-height:54px;font-size:17px"></button>
+   <p class="ts-msg bad" id="co-err" role="alert" aria-live="assertive"></p>
+   <div id="checkout-form" hidden style="margin-top:16px;padding:16px;border-radius:18px;background:#fff"></div>
+   <div class="msg on" id="co-done" role="status" aria-live="polite" hidden></div>
    
    <div class="msg" id="dn-ok" role="status" aria-live="polite"><b><span class="es">Estamos conectando el pago seguro.</span><span class="en">We are connecting secure checkout.</span></b><span class="es">No se ha hecho ningún cobro. Déjanos tu correo y te avisaremos en cuanto puedas completar tu donativo.</span><span class="en">Nothing has been charged. Leave your email and we will let you know as soon as you can complete your gift.</span> <a href="#inicio" data-jump="nl-e"><span class="es">Dejar mi correo</span><span class="en">Leave my email</span></a></div>
   </form>
@@ -2390,8 +2393,33 @@ $('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('dn-c').addEventListener('change',()=>{amt=sets[$('dn-c').value][1];drawAmts();sum(1)});
 $('dn-o').addEventListener('input',()=>{drawAmts();sum()});
 $('lines').addEventListener('change',()=>sum());
-const PAY={live:false,provider:'stripe',checkoutUrl:''};/* when the sponsor's processor exists: set live:true and checkoutUrl to its hosted checkout */
-$('dn').addEventListener('submit',e=>{e.preventDefault();const m=(document.querySelector('input[name=pm]:checked')||{}).value||'card';if(PAY.live&&PAY.checkoutUrl){const q=new URLSearchParams({amount:($('dn-o').value||($('sum-a').textContent||'').replace(/[^0-9.]/g,'')),currency:$('dn-c').value,method:m,country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim()});location.href=PAY.checkoutUrl+(PAY.checkoutUrl.includes('?')?'&':'?')+q;return}$('dn-ok').classList.add('on');$('dn-ok').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
+const PAY={live:false,provider:'stripe',checkoutUrl:'',testKey:'3tffB1yv'};
+/* PAY.live=false keeps the public Donar button from charging anyone. Private test: open brujula.org.mx/?prueba=3tffB1yv#dona
+   (brujula.org.mx/?prueba=off turns it off). Payments run through the Worker (src/worker.js) and Stripe's embedded form. */
+(()=>{try{const q=new URLSearchParams(location.search).get('prueba');if(q===PAY.testKey)sessionStorage.setItem('bj-test','1');if(q==='off')sessionStorage.removeItem('bj-test')}catch(e){}})();
+const PAYTEST=(()=>{try{return sessionStorage.getItem('bj-test')==='1'}catch(e){return false}})();
+if(PAYTEST){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#ffd400;color:#111;font:600 13px/1.2 system-ui;padding:8px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.3)';t.textContent='MODO PRUEBA · pagos privados';document.body.append(t)}
+const loadStripe=()=>window.Stripe?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://js.stripe.com/dahlia/stripe.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+let payBusy=false;
+async function startCheckout(){const box=$('checkout-form'),err=$('co-err');err.textContent='';if(payBusy)return;payBusy=true;const go=$('dn-go');go.disabled=true;
+ try{const cfg=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());if(!cfg.ready)throw new Error('cfg');
+  const o=parseFloat($('dn-o').value),a=o>0?o:amt;
+  const body={amount:a,currency:$('dn-c').value,frequency:freq,line:(document.querySelector('[name=line]:checked')||{}).value||'general',country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim(),anonymous:!!($('dn-a')||{}).checked,lang:document.documentElement.dataset.l==='en'?'en':'es'};
+  const r=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+  if(!r.ok){if(j.error==='amount'){err.innerHTML=T('El monto debe estar entre '+j.min+' y '+j.max+' '+body.currency+'.','The amount must be between '+j.min+' and '+j.max+' '+body.currency+'.');return}throw new Error(j.error||'x')}
+  await loadStripe();const stripe=Stripe(cfg.publishableKey);
+  const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
+  const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(j.client_secret),appearance});
+  box.replaceChildren();box.hidden=false;const form=checkout.createForm({layout:'expanded'});form.mount('#checkout-form');
+  box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const la=await checkout.loadActions();if(la.type==='success'){form.on('confirm',async ev=>{try{await la.actions.confirm({formConfirmEvent:ev})}catch(e){err.innerHTML=T('No se pudo completar el pago. Inténtalo de nuevo.','The payment could not be completed. Please try again.')}})}
+ }catch(e){err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')}
+ finally{payBusy=false;go.disabled=false}}
+(()=>{const id=new URLSearchParams(location.search).get('session_id');if(!id)return;
+ fetch('/api/session-status?session_id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{const m=$('co-done');if(!m)return;const ok=j.status==='complete';
+  m.innerHTML=ok?'<b><span class="es">¡Gracias por tu donativo!</span><span class="en">Thank you for your gift!</span></b> <span class="es">Stripe te enviará el recibo por correo.</span><span class="en">Stripe will email you a receipt.</span>':'<b><span class="es">El pago no se completó.</span><span class="en">The payment was not completed.</span></b> <span class="es">No se hizo ningún cobro. Puedes intentarlo de nuevo.</span><span class="en">Nothing was charged. You can try again.</span>';
+  m.hidden=false;m.scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname+location.hash)}).catch(()=>{})})();/* when the sponsor's processor exists: set live:true and checkoutUrl to its hosted checkout */
+$('dn').addEventListener('submit',e=>{e.preventDefault();const m=(document.querySelector('input[name=pm]:checked')||{}).value||'card';if(PAY.live||PAYTEST){startCheckout();return}if(PAY.live&&PAY.checkoutUrl){const q=new URLSearchParams({amount:($('dn-o').value||($('sum-a').textContent||'').replace(/[^0-9.]/g,'')),currency:$('dn-c').value,method:m,country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim()});location.href=PAY.checkoutUrl+(PAY.checkoutUrl.includes('?')?'&':'?')+q;return}$('dn-ok').classList.add('on');$('dn-ok').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
 (()=>{const ap=!!(window.ApplePaySession&&ApplePaySession.canMakePayments&&(()=>{try{return ApplePaySession.canMakePayments()}catch(e){return false}})());const n=$('pm-n'),b=$('dn-go');
 const upd=()=>{const es=document.documentElement.dataset.l!=='en';const m=(document.querySelector('input[name=pm]:checked')||{}).value;b.classList.toggle('apbtn',m==='applepay');
 b.textContent=m==='applepay'?(es?'Pagar con Apple Pay':'Pay with Apple Pay'):(es?'Pagar con tarjeta':'Pay by card');

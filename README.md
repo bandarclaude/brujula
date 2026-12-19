@@ -8,3 +8,7 @@ Static website for Brújula. No build step: Cloudflare serves the files in `publ
 - `public/fonts/` holds the self-hosted fonts (no Google Fonts, for visitor privacy).
 
 Every push to `main` goes live on brujula.org.mx automatically.
+
+## Payments
+
+`src/worker.js` runs on the same Cloudflare Worker and creates Stripe Checkout Sessions. Keys are Cloudflare secrets, never committed. See [STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md).
