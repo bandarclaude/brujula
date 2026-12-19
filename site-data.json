@@ -1,0 +1,26 @@
+{
+ "asOf": "2026-12-17",
+ "currency": "USD",
+ "donationsOpen": false,
+ "donations": {
+  "count": 0,
+  "amount": 0
+ },
+ "fees": 0,
+ "allocated": 0,
+ "distributedToCollectives": 0,
+ "professionalSupport": 0,
+ "operatingExpenses": 0,
+ "collectivesSupported": 0,
+ "projectsFunded": 0,
+ "peopleSupported": 0,
+ "reports": [],
+ "planning": {
+  "assumedFeePct": 10,
+  "note": "Assumption for examples only. Replace with the fiscal sponsor's confirmed all-in fee."
+ },
+ "gifts": [],
+ "giftsNote": "One entry per donation once donations open: {\"amount\":25,\"currency\":\"USD\",\"country\":\"CH\",\"city\":\"Zürich\",\"at\":\"2027-02-20T15:04:00Z\"}. Never names.",
+ "testimonies": [],
+ "testimoniesNote": "Approved testimonies only, newest first: {\"text\":\"...\",\"sig\":\"Una madre buscadora\",\"role\":\"fam|vol|don|ally|oth\",\"at\":\"2027-01-10\"}. Never names, places or case details."
+}
