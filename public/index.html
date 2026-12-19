@@ -2405,15 +2405,23 @@ async function startCheckout(){const box=$('checkout-form'),err=$('co-err');err.
  try{const cfg=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());if(!cfg.ready)throw new Error('cfg');
   const o=parseFloat($('dn-o').value),a=o>0?o:amt;
   const body={amount:a,currency:$('dn-c').value,frequency:freq,line:(document.querySelector('[name=line]:checked')||{}).value||'general',country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim(),anonymous:!!($('dn-a')||{}).checked,lang:document.documentElement.dataset.l==='en'?'en':'es'};
-  const r=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
-  if(!r.ok){if(j.error==='amount'){err.innerHTML=T('El monto debe estar entre '+j.min+' y '+j.max+' '+body.currency+'.','The amount must be between '+j.min+' and '+j.max+' '+body.currency+'.');return}throw new Error(j.error||'x')}
+  const getSession=async ui=>{const r=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},body,ui?{ui}:{}))});const j=await r.json().catch(()=>({}));
+   if(!r.ok){if(j.error==='amount'){const e=new Error('amount');e.j=j;throw e}const e=new Error(j.message||j.error||('HTTP '+r.status));throw e}return j};
+  let j;try{j=await getSession()}catch(e){if(e.message==='amount'){err.innerHTML=T('El monto debe estar entre '+e.j.min+' y '+e.j.max+' '+body.currency+'.','The amount must be between '+e.j.min+' and '+e.j.max+' '+body.currency+'.');return}throw e}
   await loadStripe();const stripe=Stripe(cfg.publishableKey);
-  const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
-  const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(j.client_secret),appearance});
-  box.replaceChildren();box.hidden=false;const form=checkout.createForm({layout:'expanded'});form.mount('#checkout-form');
-  box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  const la=await checkout.loadActions();if(la.type==='success'){form.on('confirm',async ev=>{try{await la.actions.confirm({formConfirmEvent:ev})}catch(e){err.innerHTML=T('No se pudo completar el pago. Inténtalo de nuevo.','The payment could not be completed. Please try again.')}})}
- }catch(e){err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')}
+  if(window.__bjCheckout){try{window.__bjCheckout.destroy()}catch(e){}window.__bjCheckout=null}
+  box.replaceChildren();box.hidden=false;
+  const show=()=>box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const mountEmbedded=async cs=>{const ec=await stripe.createEmbeddedCheckoutPage({fetchClientSecret:()=>Promise.resolve(cs)});window.__bjCheckout=ec;ec.mount('#checkout-form');show()};
+  if(j.ui==='form'&&stripe.initCheckoutFormSdk){try{
+   const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
+   const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(j.client_secret),appearance});
+   const form=checkout.createForm({layout:'expanded'});form.mount('#checkout-form');show();
+   const la=await checkout.loadActions();if(la.type!=='success')throw new Error('loadActions');
+   form.on('confirm',async ev=>{try{await la.actions.confirm({formConfirmEvent:ev})}catch(e){err.innerHTML=T('No se pudo completar el pago. Inténtalo de nuevo.','The payment could not be completed. Please try again.')}});
+  }catch(e){console.warn('Checkout form failed, using Embedded Checkout',e);box.replaceChildren();const k=await getSession('embedded_page');await mountEmbedded(k.client_secret)}}
+  else await mountEmbedded(j.client_secret);
+ }catch(e){console.error('Brújula checkout:',e);err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')+' <small style="opacity:.7">('+String(e&&e.message||e).replace(/[<>&]/g,'').slice(0,160)+')</small>'}
  finally{payBusy=false;go.disabled=false}}
 (()=>{const id=new URLSearchParams(location.search).get('session_id');if(!id)return;
  fetch('/api/session-status?session_id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{const m=$('co-done');if(!m)return;const ok=j.status==='complete';

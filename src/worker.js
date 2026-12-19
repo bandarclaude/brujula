@@ -86,12 +86,19 @@ async function createSession(request, env) {
       ? { payment_method_collection: 'always', subscription_data: { metadata } }
       : { payment_intent_data: { metadata } }),
   };
-  try {
-    const s = await stripe(env, 'POST', '/checkout/sessions', params);
-    return json({ client_secret: s.client_secret });
-  } catch (e) {
-    return json({ error: 'stripe', message: e.message }, 502);
+  // Checkout form (ui_mode "form") is a Stripe beta. If the account can't use it, fall back to
+  // Embedded Checkout ("embedded_page"), which shows Stripe's full payment box on the same page.
+  const tries = b.ui === 'embedded_page' ? ['embedded_page'] : ['form', 'embedded_page'];
+  let last;
+  for (const ui of tries) {
+    const p = { ...params, ui_mode: ui };
+    if (ui !== 'form') delete p.integration_identifier;
+    try {
+      const s = await stripe(env, 'POST', '/checkout/sessions', p);
+      return json({ client_secret: s.client_secret, ui });
+    } catch (e) { last = e; }
   }
+  return json({ error: 'stripe', message: last && last.message }, 502);
 }
 
 async function sessionStatus(url, env) {
