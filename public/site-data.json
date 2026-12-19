@@ -16,8 +16,8 @@
  "peopleSupported": 0,
  "reports": [],
  "planning": {
-  "assumedFeePct": 10,
-  "note": "Assumption for examples only. Replace with the fiscal sponsor's confirmed all-in fee."
+  "assumedFeePct": 4,
+  "note": "Stripe's fee varies by card and country (about 3-5%)."
  },
  "gifts": [],
  "giftsNote": "One entry per donation once donations open: {\"amount\":25,\"currency\":\"USD\",\"country\":\"CH\",\"city\":\"Zürich\",\"at\":\"2027-02-20T15:04:00Z\"}. Never names.",

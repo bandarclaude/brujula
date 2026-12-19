@@ -52,7 +52,7 @@ These come from Checkout Studio and are set exactly as given.
 ## Turning payments on
 
 - **Private test:** open `https://brujula.org.mx/?prueba=3tffB1yv#dona`. A yellow "MODO PRUEBA" badge appears and the pay button opens Stripe's form. `?prueba=off` turns it off. With test keys, use card `4242 4242 4242 4242`, any future date and any CVC. Other test cards: https://docs.stripe.com/testing
-- **Public:** set `PAY.live` to `true` in `public/index.html`. This stays off until the donation wording on the site matches how the money is actually handled.
+- **Public:** `PAY.live` is `true` in `public/index.html`, so everyone can donate once the keys are set. Set it to `false` to pause donations.
 
 ## Next steps
 
