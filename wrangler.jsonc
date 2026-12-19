@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker that serves the static site in public/ (no build step).
+  "name": "brujula",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
