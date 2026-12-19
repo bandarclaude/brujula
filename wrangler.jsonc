@@ -3,6 +3,8 @@
   "name": "brujula",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  // Keep variables set in the Cloudflare dashboard (e.g. STRIPE_PUBLISHABLE_KEY) when Git deploys run.
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

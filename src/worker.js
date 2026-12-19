@@ -4,7 +4,7 @@
 //   STRIPE_PUBLISHABLE_KEY  (text)    pk_live_... or pk_test_...
 const API = 'https://api.stripe.com/v1';
 const STRIPE_VERSION = '2026-03-25.dahlia';
-const SITE = 'https://brujula.org.mx';
+const SITES = ['https://brujula.org.mx', 'https://www.brujula.org.mx'];
 const MIN = { usd: 1, eur: 1, mxn: 20 };
 const MAX = { usd: 10000, eur: 10000, mxn: 200000 };
 const LINES = { general: 'Fondo general' };
@@ -41,6 +41,8 @@ async function stripe(env, method, path, body) {
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 
 async function createSession(request, env) {
+  const here = new URL(request.url).origin;
+  const site = SITES.includes(here) ? here : SITES[0];
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
   const currency = String(b.currency || '').toLowerCase();
@@ -69,7 +71,7 @@ async function createSession(request, env) {
     submit_type: monthly ? undefined : 'auto', // submit_type is only valid for one-time payments
     integration_identifier: 'custom_embedded_web_0001',
     locale: lang,
-    return_url: `${SITE}/?session_id={CHECKOUT_SESSION_ID}#dona`,
+    return_url: `${site}/?session_id={CHECKOUT_SESSION_ID}#dona`,
     line_items: [{
       quantity: 1,
       price_data: {
