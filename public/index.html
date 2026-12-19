@@ -1553,6 +1553,30 @@ html[data-l=es] .mo-h>.en,html[data-l=en] .mo-h>.es{display:none!important}
 .live .lk{margin:0;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:500}
 .live-total{margin:2px 0 14px;font:600 clamp(36px,3.7vw,56px)/1 'Outfit',system-ui,sans-serif;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 #lv-demo[hidden]{display:none!important}
+.rc-ov{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rcFade .35s ease both;overflow:hidden}
+.rc-ov.out{animation:rcFade .35s ease reverse both}
+.rc{position:relative;width:min(440px,100%);background:#1c1c1e;color:#fff;border-radius:28px;padding:34px 30px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(179,48,90,.55),0 0 0 1px rgba(255,255,255,.08);animation:rcUp .6s cubic-bezier(.2,.9,.25,1.15) both}
+.rc::before,.rc::after{content:"";position:absolute;left:24px;right:24px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,#1c1c1e 6.5px) 0 0/18px 10px repeat-x}
+.rc::after{bottom:-9px}.rc::before{display:none}
+.rc-x{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.rc-ck{width:76px;height:76px;margin:0 auto 10px;display:block}
+.rc-ck circle{fill:none;stroke:#ff7a9c;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:rcDraw .6s .2s ease forwards}
+.rc-ck path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:rcDraw .4s .7s ease forwards}
+.rc h2{font-size:34px;margin:4px 0 6px;letter-spacing:-.02em}
+.rc-s{color:#c7c7cc;margin:0 0 18px;font-size:15.5px}
+.rc-amt{font-size:52px;font-weight:700;letter-spacing:-.03em;margin:0 0 18px;font-variant-numeric:tabular-nums;color:#ff7a9c}
+.rc-dl{margin:0;border-top:1px dashed rgba(255,255,255,.18);padding-top:14px;display:grid;gap:10px;text-align:left}
+.rc-dl div{display:flex;justify-content:space-between;gap:14px;font-size:15px}.rc-dl dt{color:#8e8e93}.rc-dl dd{margin:0;text-align:right;font-weight:600}
+.rc-n{color:#8e8e93;font-size:13px;margin:16px 0 14px}
+.rc-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.rc-bar i{display:block;height:100%;background:#b3305a;transform-origin:left;animation:rcLife var(--life,14s) linear forwards}
+.rc.hold .rc-bar i{animation-play-state:paused}
+.rc-cf{position:absolute;top:55%;width:9px;height:14px;border-radius:2px;opacity:0;animation:rcConf 1.6s cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+@keyframes rcFade{from{opacity:0}to{opacity:1}}
+@keyframes rcUp{from{opacity:0;transform:translateY(60px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes rcDraw{to{stroke-dashoffset:0}}
+@keyframes rcLife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes rcConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce){.rc-ov,.rc,.rc-ck circle,.rc-ck path{animation:none!important;stroke-dashoffset:0}}
 .hpot{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
 .msg.bad b{color:#d23}
 #lv-demo[aria-pressed="false"] .lv-on,#lv-demo[aria-pressed="true"] .lv-off,#lv-full[aria-pressed="false"] .lv-on,#lv-full[aria-pressed="true"] .lv-off{display:none!important}
@@ -2423,10 +2447,27 @@ async function startCheckout(){const box=$('checkout-form'),err=$('co-err');err.
   else await mountEmbedded(j.client_secret);
  }catch(e){console.error('Brújula checkout:',e);if(PAY.linkUrl&&/^https:\/\/(buy|donate)\.stripe\.com\//.test(PAY.linkUrl)){location.href=PAY.linkUrl;return}err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')+' <small style="opacity:.7">('+String(e&&e.message||e).replace(/[<>&]/g,'').slice(0,160)+')</small>'}
  finally{payBusy=false;go.disabled=false}}
-(()=>{const id=new URLSearchParams(location.search).get('session_id');if(!id)return;
- fetch('/api/session-status?session_id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{const m=$('co-done');if(!m)return;const ok=j.status==='complete';
-  m.innerHTML=ok?'<b><span class="es">¡Gracias por tu donativo!</span><span class="en">Thank you for your gift!</span></b> <span class="es">Stripe te enviará el recibo por correo.</span><span class="en">Stripe will email you a receipt.</span>':'<b><span class="es">El pago no se completó.</span><span class="en">The payment was not completed.</span></b> <span class="es">No se hizo ningún cobro. Puedes intentarlo de nuevo.</span><span class="en">Nothing was charged. You can try again.</span>';
-  m.hidden=false;m.scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname+location.hash)}).catch(()=>{})})();/* when the sponsor's processor exists: set live:true and checkoutUrl to its hosted checkout */
+(()=>{const id=new URLSearchParams(location.search).get('session_id');if(!id)return;history.replaceState(null,'',location.pathname+location.hash);
+ fetch('/api/session-status?session_id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{if(j.status==='complete')showReceipt(j);else{const m=$('co-done');if(!m)return;
+  m.innerHTML='<b><span class="es">El pago no se completó.</span><span class="en">The payment was not completed.</span></b> <span class="es">No se hizo ningún cobro. Puedes intentarlo de nuevo.</span><span class="en">Nothing was charged. You can try again.</span>';m.hidden=false;m.scrollIntoView({block:'center'})}}).catch(()=>{})})();
+function showReceipt(j){const en=document.documentElement.dataset.l==='en',L=(a,b)=>en?b:a,cur=String(j.currency||'usd').toUpperCase(),amt=(j.amount||0)/100;
+ const fmt=v=>{try{return new Intl.NumberFormat(en?'en-US':'es-MX',{style:'currency',currency:cur}).format(v)}catch(e){return cur+' '+v.toFixed(2)}};
+ const d=new Date((j.created||Date.now()/1000)*1000).toLocaleString(en?'en-US':'es-MX',{dateStyle:'long',timeStyle:'short'});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,o=document.createElement('div');o.className='rc-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',L('Recibo de tu donativo','Your gift receipt'));
+ o.innerHTML=`<div class="rc"><button type="button" class="rc-x" aria-label="${L('Cerrar','Close')}">×</button>
+  <svg class="rc-ck" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+  <h2>${L('¡Gracias!','Thank you!')}</h2><p class="rc-s">${L('Tu donativo llegó. Gracias por estar con las madres buscadoras.','Your gift arrived. Thank you for standing with the searching mothers.')}</p>
+  <div class="rc-amt" aria-live="polite">${fmt(0)}</div>
+  <dl class="rc-dl"><div><dt>${L('Tipo','Type')}</dt><dd>${j.mode==='subscription'?L('Mensual','Monthly'):L('Una vez','One time')}</dd></div><div><dt>${L('Fecha','Date')}</dt><dd>${d}</dd></div><div><dt>${L('Referencia','Reference')}</dt><dd>${String(j.ref||'').replace(/[^A-Z0-9_]/g,'')}</dd></div><div><dt>${L('Procesado por','Processed by')}</dt><dd>Stripe</dd></div></dl>
+  <p class="rc-n">${L('Stripe te envió el recibo por correo. No es deducible de impuestos.','Stripe emailed you the receipt. It is not tax-deductible.')}</p>
+  <div class="rc-bar"><i></i></div></div>`;
+ document.body.append(o);const card=o.querySelector('.rc'),amtEl=o.querySelector('.rc-amt'),x=o.querySelector('.rc-x');x.focus();
+ if(reduce)amtEl.textContent=fmt(amt);else{const t0=performance.now(),D=1200;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);amtEl.textContent=fmt(amt*e);if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),450)}
+ if(!reduce)for(let i=0;i<36;i++){const c=document.createElement('span');c.className='rc-cf';c.style.cssText=`left:${50+(Math.random()-.5)*30}%;--dx:${(Math.random()-.5)*520}px;--dy:${-(160+Math.random()*320)}px;--r:${Math.random()*720}deg;background:${['#ff7a9c','#b3305a','#ffd1dc','#fff'][i%4]};animation-delay:${.35+Math.random()*.25}s`;o.append(c)}
+ let tm;const close=()=>{clearTimeout(tm);o.classList.add('out');setTimeout(()=>o.remove(),reduce?0:400);document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
+ x.onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});document.addEventListener('keydown',esc);
+ const LIFE=14000;card.style.setProperty('--life',LIFE+'ms');tm=setTimeout(close,LIFE);card.addEventListener('mouseenter',()=>{clearTimeout(tm);card.classList.add('hold')});}
+window.__showReceipt=showReceipt;/* when the sponsor's processor exists: set live:true and checkoutUrl to its hosted checkout */
 $('dn').addEventListener('submit',e=>{e.preventDefault();const m=(document.querySelector('input[name=pm]:checked')||{}).value||'card';if(PAY.live||PAYTEST){startCheckout();return}if(PAY.live&&PAY.checkoutUrl){const q=new URLSearchParams({amount:($('dn-o').value||($('sum-a').textContent||'').replace(/[^0-9.]/g,'')),currency:$('dn-c').value,method:m,country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim()});location.href=PAY.checkoutUrl+(PAY.checkoutUrl.includes('?')?'&':'?')+q;return}$('dn-ok').classList.add('on');$('dn-ok').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
 (()=>{const ap=!!(window.ApplePaySession&&ApplePaySession.canMakePayments&&(()=>{try{return ApplePaySession.canMakePayments()}catch(e){return false}})());const n=$('pm-n'),b=$('dn-go');
 const upd=()=>{const es=document.documentElement.dataset.l!=='en';const m=(document.querySelector('input[name=pm]:checked')||{}).value;b.classList.toggle('apbtn',m==='applepay');

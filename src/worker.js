@@ -108,7 +108,15 @@ async function sessionStatus(url, env) {
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return json({ error: 'bad_request' }, 400);
   try {
     const s = await stripe(env, 'GET', `/checkout/sessions/${id}`);
-    return json({ status: s.status, payment_status: s.payment_status });
+    return json({
+      status: s.status,
+      payment_status: s.payment_status,
+      amount: s.amount_total,
+      currency: s.currency,
+      mode: s.mode,
+      created: s.created,
+      ref: String(s.payment_intent || s.subscription || s.id).slice(-10).toUpperCase(),
+    });
   } catch (e) {
     return json({ error: 'stripe' }, 502);
   }
