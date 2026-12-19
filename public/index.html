@@ -2401,7 +2401,7 @@ document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('chang
 const PL=(a,b)=>document.documentElement.dataset.l==='en'?b:a;const MAIL='brujula.familia@gmail.com',mto=(sub,body)=>{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};window.__mto=mto;
 /* Direct sending: messages go to brujula.familia@gmail.com through Web3Forms (web3forms.com).
    FORM_KEY is the public access key Web3Forms emails to that address. Empty = fall back to opening the visitor's email app. */
-const FORM_KEY='';const T0=Date.now();
+const FORM_KEY='ffa0f8a6-3a6e-4119-a5f2-77b5e0e3b4e5';const T0=Date.now();
 const sendForm=async(form,subject,fields,replyto)=>{
  if(!FORM_KEY)return'mailto';
  const hpEl=form&&form.querySelector('.hpot');if((hpEl&&hpEl.checked)||Date.now()-T0<3000)return'ok'; /* bots: pretend success, send nothing */
