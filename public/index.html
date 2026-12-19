@@ -1553,6 +1553,8 @@ html[data-l=es] .mo-h>.en,html[data-l=en] .mo-h>.es{display:none!important}
 .live .lk{margin:0;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:500}
 .live-total{margin:2px 0 14px;font:600 clamp(36px,3.7vw,56px)/1 'Outfit',system-ui,sans-serif;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 #lv-demo[hidden]{display:none!important}
+.hpot{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.msg.bad b{color:#d23}
 #lv-demo[aria-pressed="false"] .lv-on,#lv-demo[aria-pressed="true"] .lv-off,#lv-full[aria-pressed="false"] .lv-on,#lv-full[aria-pressed="true"] .lv-off{display:none!important}
 .lv-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lv-t,.lv-spark,.live-r{background:rgba(255,255,255,.06);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -1905,7 +1907,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
   <div class="date" aria-hidden="true"><span class="es">19.12</span><span class="en">12.19</span></div>
   <h2 data-reveal><span class="es">Cada 19 de diciembre, el mundo reconoce a las buscadoras</span><span class="en">Every 19 December, the world recognizes the searchers</span></h2>
   <p class="sub" data-reveal style="--d:1"><span class="es">La Asamblea General de la ONU lo proclamó Día Internacional en Reconocimiento a las Mujeres Buscadoras de Personas Desaparecidas (resolución A/RES/80/301, 2026). Déjanos tu correo y te avisamos cuando abramos donaciones.</span><span class="en">The UN General Assembly proclaimed it the International Day of Recognition for Women Searchers of Missing Persons (resolution A/RES/80/301, 2026). Leave your email and we'll tell you when donations open.</span></p>
-  <form id="nl" data-reveal style="--d:2;max-width:520px;margin:30px 0 0;display:flex;gap:10px;flex-wrap:wrap"><label for="nl-e" class="sr"><span class="es">Correo</span><span class="en">Email</span></label><input id="nl-e" type="email" required autocomplete="email" placeholder="email@ejemplo.com" style="flex:1 1 230px;border-radius:999px"><button class="btn p" type="submit"><span class="es">Avísame</span><span class="en">Notify me</span></button>
+  <form id="nl" data-reveal style="--d:2;max-width:520px;margin:30px 0 0;display:flex;gap:10px;flex-wrap:wrap"><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="nl-e" class="sr"><span class="es">Correo</span><span class="en">Email</span></label><input id="nl-e" type="email" required autocomplete="email" placeholder="email@ejemplo.com" style="flex:1 1 230px;border-radius:999px"><button class="btn p" type="submit"><span class="es">Avísame</span><span class="en">Notify me</span></button>
    <div class="msg" id="nl-ok" role="status" aria-live="polite" style="flex-basis:100%;text-align:left"><b><span class="es">Se abrió tu correo.</span><span class="en">Your email app opened.</span></b> <span class="es">Revisa el mensaje y pulsa enviar. Si no se abrió, escríbenos a <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span><span class="en">Check the message and press send. If it didn't open, write to <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span></div></form>
   
   <p class="src" style="margin-top:6px"><span class="es">Fuente:</span><span class="en">Source:</span> <a href="https://news.un.org/es/story/2026/09/1541997" target="_blank" rel="noopener">Noticias ONU, sep 2026 (resolución A/RES/80/301)</a></p>
@@ -2061,7 +2063,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
    <div class="tx-h"><div><h2 class="mo-h" id="ts-h"><span class="es">Testimonios</span><span class="en">Testimonies</span></h2><p><span class="es">Solo publicamos los que revisamos y aprobamos, sin datos que pongan a alguien en riesgo.</span><span class="en">We only publish the ones we review and approve, with nothing that puts anyone at risk.</span></p></div></div>
    <div class="ts-grid">
     <div class="ts-list-w"><ul class="ts-list" id="ts-list" aria-live="polite"></ul></div>
-    <form class="tx-card ts-form" id="ts-form" novalidate>
+    <form class="tx-card ts-form" id="ts-form" novalidate><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true">
      <h3><span class="es">Comparte tu testimonio</span><span class="en">Share your testimony</span></h3>
      <div class="ts-warn"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.5"/></svg><span><span class="es"><b>No escribas nombres, lugares, fechas ni detalles de casos o búsquedas</b>, tuyos ni de nadie más. Si tienes información sobre una persona desaparecida, repórtala a la <a href="https://www.gob.mx/cnb">Comisión Nacional de Búsqueda</a>.</span><span class="en"><b>Don't include names, places, dates or details of cases or searches</b>, yours or anyone else's. If you have information about a missing person, report it to the <a href="https://www.gob.mx/cnb">National Search Commission</a>.</span></span></div>
      <div class="f"><label for="ts-role"><span class="es">Soy</span><span class="en">I am</span></label><select id="ts-role"><option value="fam">Familiar de una persona desaparecida / Relative of a missing person</option><option value="vol">Voluntaria o voluntario / Volunteer</option><option value="don">Donante / Donor</option><option value="ally">Organización aliada / Partner organization</option><option value="oth">Otra / Other</option></select></div>
@@ -2165,7 +2167,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
    <p style="color:var(--mute)"><span class="es">Para alianzas, empresas, fundaciones, escuelas, medios o voluntariado remoto.</span><span class="en">For partnerships, businesses, foundations, schools, press or remote volunteering.</span></p>
     <div class="closed"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.5"/></svg><span><span class="es">No compartas información sobre casos o búsquedas aquí. Si tienes información sobre una persona desaparecida, repórtala a la <a href="https://www.gob.mx/cnb">Comisión Nacional de Búsqueda</a>.</span><span class="en">Don't share information about cases or searches here. If you have information about a disappeared person, report it to Mexico's <a href="https://www.gob.mx/cnb">National Search Commission</a>.</span></span></div>
    <p class="hp-mail"><span class="es">O escríbenos directamente a</span><span class="en">Or write to us directly at</span> <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a></p>
-   <form id="ct">
+   <form id="ct"><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="f"><label for="ct-n"><span class="es">Nombre</span><span class="en">Name</span></label><input id="ct-n" autocomplete="name" required></div>
     <div class="f"><label for="ct-e"><span class="es">Correo</span><span class="en">Email</span></label><input id="ct-e" type="email" autocomplete="email" required></div>
     <div class="f"><label for="ct-t"><span class="es">Soy</span><span class="en">I am</span></label><select id="ct-t"><option value="ind">Persona / Individual</option><option value="biz">Empresa / Business</option><option value="fdn">Fundación / Foundation</option><option value="edu">Escuela o universidad / School or university</option><option value="vol">Voluntariado / Volunteer</option><option value="med">Medios / Press</option></select></div>
@@ -2397,8 +2399,27 @@ n.textContent=m==='applepay'?(ap?(es?'Apple Pay está disponible en este disposi
 if(!ap){const c=document.querySelector('input[name=pm][value=card]');if(c)c.checked=true}
 document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change',upd));new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['data-l']});upd();window.__pmupd=upd})();
 const PL=(a,b)=>document.documentElement.dataset.l==='en'?b:a;const MAIL='brujula.familia@gmail.com',mto=(sub,body)=>{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};window.__mto=mto;
-$('nl').addEventListener('submit',e=>{e.preventDefault();const v=$('nl-e').value.trim();mto(PL('Quiero recibir noticias de Brújula','I want Brújula updates'),PL('Mi correo: ','My email: ')+v);$('nl-ok').classList.add('on')});
-$('ct').addEventListener('submit',e=>{e.preventDefault();const t=$('ct-t');mto(PL('Contacto','Contact')+' · '+t.options[t.selectedIndex].text,PL('Nombre: ','Name: ')+$('ct-n').value+'\n'+PL('Correo: ','Email: ')+$('ct-e').value+'\n\n'+$('ct-m').value);$('ct-ok').classList.add('on')});
+/* Direct sending: messages go to brujula.familia@gmail.com through Web3Forms (web3forms.com).
+   FORM_KEY is the public access key Web3Forms emails to that address. Empty = fall back to opening the visitor's email app. */
+const FORM_KEY='';const T0=Date.now();
+const sendForm=async(form,subject,fields,replyto)=>{
+ if(!FORM_KEY)return'mailto';
+ const hpEl=form&&form.querySelector('.hpot');if((hpEl&&hpEl.checked)||Date.now()-T0<3000)return'ok'; /* bots: pretend success, send nothing */
+ const body=Object.assign({access_key:FORM_KEY,subject:'Brújula · '+subject,from_name:'Sitio web brujula.org.mx',botcheck:false},fields);if(replyto)body.replyto=replyto;
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return r.ok&&j.success?'ok':'err'}catch(e){return'err'}};
+window.__sendForm=sendForm;
+const showMsg=(el,kind)=>{el.classList.remove('bad');if(kind==='err')el.classList.add('bad');
+ el.innerHTML=kind==='ok'?'<b><span class="es">Mensaje enviado.</span><span class="en">Message sent.</span></b> <span class="es">Gracias, te responderemos pronto.</span><span class="en">Thank you, we will reply soon.</span>'
+ :kind==='sending'?'<span class="es">Enviando…</span><span class="en">Sending…</span>'
+ :kind==='err'?'<b><span class="es">No pudimos enviarlo.</span><span class="en">We could not send it.</span></b> <span class="es">Inténtalo de nuevo o escríbenos a <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</span><span class="en">Please try again or write to <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</span>'
+ :'<b><span class="es">Se abrió tu correo.</span><span class="en">Your email app opened.</span></b> <span class="es">Revisa el mensaje y pulsa enviar. Si no se abrió, escríbenos a <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</span><span class="en">Check the message and press send. If it didn\'t open, write to <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</span>';
+ el.classList.add('on')};
+$('nl').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type=submit]'),v=$('nl-e').value.trim(),m=$('nl-ok');if(b.disabled)return;b.disabled=true;showMsg(m,'sending');
+ const r=await sendForm(f,'Avísame cuando abran donaciones',{Tipo:'Avísame (aviso de donaciones)',Correo:v,Idioma:PL('es','en')},v);
+ if(r==='mailto')mto(PL('Quiero recibir noticias de Brújula','I want Brújula updates'),PL('Mi correo: ','My email: ')+v);else if(r==='ok')f.reset();showMsg(m,r);b.disabled=false});
+$('ct').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type=submit]'),t=$('ct-t'),who=t.options[t.selectedIndex].text,m=$('ct-ok');if(b.disabled)return;b.disabled=true;showMsg(m,'sending');
+ const r=await sendForm(f,'Contacto · '+who,{Tipo:'Contacto',Nombre:$('ct-n').value.trim(),Correo:$('ct-e').value.trim(),Soy:who,Mensaje:$('ct-m').value.trim()||'—',Idioma:PL('es','en')},$('ct-e').value.trim());
+ if(r==='mailto')mto(PL('Contacto','Contact')+' · '+who,PL('Nombre: ','Name: ')+$('ct-n').value+'\n'+PL('Correo: ','Email: ')+$('ct-e').value+'\n\n'+$('ct-m').value);else if(r==='ok')f.reset();showMsg(m,r);b.disabled=false});
 document.querySelector('[data-jump]').addEventListener('click',()=>setTimeout(()=>{const f=$('nl-e');f.scrollIntoView({block:'center'});f.focus({preventScroll:true})},450));
 
 /* ---------- language ---------- */
@@ -2580,6 +2601,10 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=txt.value.tr
  if(t.length<20){say(T('Escribe al menos unas líneas (20 caracteres).','Please write at least a few lines (20 characters).'),'bad');txt.focus();return}
  if(risky(t+' '+sig)){say(T('Quita teléfonos, correos o enlaces: no los publicamos por seguridad.','Please remove phone numbers, emails or links: we never publish them, for safety.'),'bad');txt.focus();return}
  if(!$('ts-consent').checked){say(T('Marca la casilla de consentimiento para enviarlo.','Tick the consent box to send it.'),'bad');$('ts-consent').focus();return}
+ if((!db||!me)&&window.__sendForm){const r=ROLE[role]||ROLE.oth,b=$('ts-go');b.disabled=true;say(T('Enviando…','Sending…'));
+  const res=await window.__sendForm(form,'Testimonio para revisión',{Tipo:'Testimonio (revisar antes de publicar)',Soy:T(r[0],r[1]),Firma:sig||'—',Testimonio:t,Consentimiento:'Acepta que se publique sin su nombre si el equipo lo aprueba; puede pedir que se retire.'});b.disabled=false;
+  if(res==='ok'){form.reset();cnt.textContent='0 / 1200';say(T('Gracias. Lo recibimos y lo revisaremos antes de publicarlo.','Thank you. We received it and will review it before publishing.'),'good');return}
+  if(res==='err'){say(T('No pudimos enviarlo ahora. Inténtalo de nuevo más tarde.','We could not send it right now. Please try again later.'),'bad');return}}
  if(!db||!me){const r=ROLE[role]||ROLE.oth;location.href='mailto:brujula.familia@gmail.com?subject='+encodeURIComponent(T('Testimonio para revisión','Testimony for review'))+'&body='+encodeURIComponent(T('Soy: ','I am: ')+T(r[0],r[1])+'\n'+T('Firma: ','Signature: ')+(sig||'—')+'\n\n'+t+'\n\n'+T('Acepto que se publique sin mi nombre si el equipo lo aprueba.','I agree it may be published without my name if the team approves it.'));say(T('Se abrió tu correo con el testimonio. Revísalo y pulsa enviar; lo revisaremos antes de publicarlo.','Your email app opened with the testimony. Check it and press send; we will review it before publishing.'),'good');return}
  const b=$('ts-go');b.disabled=true;say(T('Enviando…','Sending…'));
  try{await db.doc('testimonies/'+me).set({text:t,sig,role,consent:true,status:'pending',at:new Date().toISOString()});form.reset();cnt.textContent='0 / 1200';say(T('Gracias. Lo revisaremos antes de publicarlo. Si quieres retirarlo, escríbenos.','Thank you. We will review it before publishing. To withdraw it, get in touch.'),'good')}
