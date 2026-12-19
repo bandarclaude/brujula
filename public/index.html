@@ -2393,7 +2393,7 @@ $('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('dn-c').addEventListener('change',()=>{amt=sets[$('dn-c').value][1];drawAmts();sum(1)});
 $('dn-o').addEventListener('input',()=>{drawAmts();sum()});
 $('lines').addEventListener('change',()=>sum());
-const PAY={live:true,provider:'stripe',checkoutUrl:'',testKey:'3tffB1yv'};
+const PAY={live:true,provider:'stripe',checkoutUrl:'',linkUrl:'',testKey:'3tffB1yv'};/* linkUrl: Stripe Payment Link used if the on-page checkout can't load */
 /* PAY.live=false keeps the public Donar button from charging anyone. Private test: open brujula.org.mx/?prueba=3tffB1yv#dona
    (brujula.org.mx/?prueba=off turns it off). Payments run through the Worker (src/worker.js) and Stripe's embedded form. */
 (()=>{try{const q=new URLSearchParams(location.search).get('prueba');if(q===PAY.testKey)sessionStorage.setItem('bj-test','1');if(q==='off')sessionStorage.removeItem('bj-test')}catch(e){}})();
@@ -2421,7 +2421,7 @@ async function startCheckout(){const box=$('checkout-form'),err=$('co-err');err.
    form.on('confirm',async ev=>{try{await la.actions.confirm({formConfirmEvent:ev})}catch(e){err.innerHTML=T('No se pudo completar el pago. Inténtalo de nuevo.','The payment could not be completed. Please try again.')}});
   }catch(e){console.warn('Checkout form failed, using Embedded Checkout',e);box.replaceChildren();const k=await getSession('embedded_page');await mountEmbedded(k.client_secret)}}
   else await mountEmbedded(j.client_secret);
- }catch(e){console.error('Brújula checkout:',e);err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')+' <small style="opacity:.7">('+String(e&&e.message||e).replace(/[<>&]/g,'').slice(0,160)+')</small>'}
+ }catch(e){console.error('Brújula checkout:',e);if(PAY.linkUrl&&/^https:\/\/(buy|donate)\.stripe\.com\//.test(PAY.linkUrl)){location.href=PAY.linkUrl;return}err.innerHTML=T('No pudimos abrir el pago seguro. Inténtalo de nuevo en un momento.','We could not open secure checkout. Please try again in a moment.')+' <small style="opacity:.7">('+String(e&&e.message||e).replace(/[<>&]/g,'').slice(0,160)+')</small>'}
  finally{payBusy=false;go.disabled=false}}
 (()=>{const id=new URLSearchParams(location.search).get('session_id');if(!id)return;
  fetch('/api/session-status?session_id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{const m=$('co-done');if(!m)return;const ok=j.status==='complete';
