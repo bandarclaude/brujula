@@ -4,7 +4,7 @@
 //   STRIPE_PUBLISHABLE_KEY  (text)    pk_live_... or pk_test_...
 const API = 'https://api.stripe.com/v1';
 // The publishable key is public by design; it may live here or in the STRIPE_PUBLISHABLE_KEY variable.
-const PUBLISHABLE_KEY = '';
+const PUBLISHABLE_KEY = 'pk_test_51UoN9B4ysnPEtwNJbPE26a7rv6YJbbkdD29Ql2mMkWhv9lWZCbK1Js3DWCKr4ul3O8Cnp91W4K8nxABF32SQ99Ny00QKC57QQx';
 const STRIPE_VERSION = '2026-03-25.dahlia';
 const SITES = ['https://brujula.org.mx', 'https://www.brujula.org.mx'];
 const MIN = { usd: 1, eur: 1, mxn: 20 };
