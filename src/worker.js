@@ -3,6 +3,8 @@
 //   STRIPE_SECRET_KEY       (secret)  sk_live_... or sk_test_...
 //   STRIPE_PUBLISHABLE_KEY  (text)    pk_live_... or pk_test_...
 const API = 'https://api.stripe.com/v1';
+// The publishable key is public by design; it may live here or in the STRIPE_PUBLISHABLE_KEY variable.
+const PUBLISHABLE_KEY = '';
 const STRIPE_VERSION = '2026-03-25.dahlia';
 const SITES = ['https://brujula.org.mx', 'https://www.brujula.org.mx'];
 const MIN = { usd: 1, eur: 1, mxn: 20 };
@@ -116,9 +118,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) {
-      const ready = !!(env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY);
+      const pk = env.STRIPE_PUBLISHABLE_KEY || PUBLISHABLE_KEY;
+      const ready = !!(env.STRIPE_SECRET_KEY && pk);
       if (url.pathname === '/api/config' && request.method === 'GET')
-        return json({ ready, publishableKey: ready ? env.STRIPE_PUBLISHABLE_KEY : null });
+        return json({ ready, publishableKey: ready ? pk : null });
       if (!ready) return json({ error: 'not_configured' }, 503);
       if (url.pathname === '/api/create-checkout-session' && request.method === 'POST') {
         const origin = request.headers.get('origin');
