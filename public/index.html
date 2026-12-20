@@ -1553,6 +1553,23 @@ html[data-l=es] .mo-h>.en,html[data-l=en] .mo-h>.es{display:none!important}
 .live .lk{margin:0;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:500}
 .live-total{margin:2px 0 14px;font:600 clamp(36px,3.7vw,56px)/1 'Outfit',system-ui,sans-serif;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 #lv-demo[hidden]{display:none!important}
+/* ===== PRO PASS 20 Dec: one content width, no needless carousels, calmer home ===== */
+body .duo-sec>.w.duo{max-width:1080px!important}
+.duo-a .card.demo,.how .card.demo{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important}
+nav.w.qrow{display:none!important}
+.hero-widget .hw-money{display:none}.hero-widget.has-money .hw-money{display:block}.hero-widget.has-money .hw-split{display:none}
+.hw-rows{list-style:none;margin:6px 0 0;padding:0 20px;display:grid;gap:16px}
+.hw-rows li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:8px;align-items:baseline}
+.hw-rows b{font-size:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.6em}
+.hw-rows span{font-size:14.5px;color:var(--mute,#a1a1a6);line-height:1.35}
+.hw-rows i{grid-column:1 / -1;height:6px;border-radius:6px;background:linear-gradient(90deg,#b3305a var(--w),rgba(255,255,255,.08) var(--w))}
+html[data-theme=light] .hw-rows i{background:linear-gradient(90deg,#8c1d40 var(--w),rgba(0,0,0,.08) var(--w))}
+.hero-widget .hw-split .hf-note{padding:16px 20px 0!important}
+@media(min-width:901px){
+ .inits.hrow,.band #stats.hrow{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;padding:18px 0 30px!important;scroll-snap-type:none!important;width:auto!important;max-width:100%!important;margin-inline:0!important}
+ .paddles{display:none!important}
+}
+@media(max-width:760px){#mm-b{display:none!important}}
 .rc-ov{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rcFade .35s ease both;overflow:hidden}
 .rc-ov.out{animation:rcFade .35s ease reverse both}
 .rc{position:relative;width:min(440px,100%);background:#1c1c1e;color:#fff;border-radius:28px;padding:34px 30px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(179,48,90,.55),0 0 0 1px rgba(255,255,255,.08);animation:rcUp .6s cubic-bezier(.2,.9,.25,1.15) both}
@@ -1857,7 +1874,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
 
  <div class="w fan" aria-label="Resumen / Summary" role="group">
   <div class="fc fc-l"><span class="fc-ic"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h2 class="fc-h"><span class="es">Todo con comprobante</span><span class="en">Everything with a receipt</span></h2><p><span class="es">Recibimos los donativos por Stripe y publicamos cada entrega a colectivos con su comprobante.</span><span class="en">We receive gifts through Stripe and publish every payment to collectives with its receipt.</span></p></div>
-  <div class="fc fc-c"><div class="hero-figs figstrip hero-widget"><p class="fs-h"><span class="es">Hasta hoy</span><span class="en">So far</span></p><div class="stats own" id="ownstats"></div><p class="hf-note"><span class="es">Cifras reales al 17 dic 2026.</span><span class="en">Real figures as of 17 Dec 2026.</span> <a href="#transparencia"><span class="es">Ver impacto y transparencia</span><span class="en">See impact and transparency</span></a></p></div></div>
+  <div class="fc fc-c"><div class="hero-figs figstrip hero-widget" id="herow"><div class="hw-money"><p class="fs-h"><span class="es">Hasta hoy</span><span class="en">So far</span></p><div class="stats own" id="ownstats"></div><p class="hf-note" id="hw-asof"></p></div><div class="hw-split"><p class="fs-h"><span class="es">Cada donativo</span><span class="en">Every gift</span></p><ul class="hw-rows"><li><b>75%</b><span><span class="es">Entregas directas a colectivos</span><span class="en">Direct grants to collectives</span></span><i style="--w:75%"></i></li><li><b>15%</b><span><span class="es">Apoyo profesional acreditado</span><span class="en">Accredited professional support</span></span><i style="--w:15%"></i></li><li><b>10%</b><span><span class="es">Operación propia</span><span class="en">Own running costs</span></span><i style="--w:10%"></i></li></ul><p class="hf-note"><span class="es">Reparto propuesto, después de la comisión de Stripe.</span><span class="en">Proposed split, after Stripe's fee.</span> <a href="#transparencia"><span class="es">Ver transparencia</span><span class="en">See transparency</span></a></p></div></div></div>
   <div class="fc fc-r"><span class="fc-ic"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h2 class="fc-h"><span class="es">Todo es público</span><span class="en">Everything is public</span></h2><p><span class="es">Los colectivos deciden en qué se usa. Publicamos cada entrega con su comprobante.</span><span class="en">Collectives decide how it is used. We publish every payment with its receipt.</span></p></div>
   <div class="fchip"><span class="fchip-t"><b><span class="es">¿Falta alguien?</span><span class="en">Someone missing?</span></b> <span class="es">Repórtalo ya</span><span class="en">Report it now</span></span><span class="fchip-b"><a class="fcb wa" href="https://wa.me/525513099024" target="_blank" rel="noopener" aria-label="WhatsApp +52 55 1309 9024"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"/></svg></a><a class="fcb tel" href="tel:+528000287783" aria-label="Llamar / Call +52 800 028 7783"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></a></span></div>
  </div>
@@ -2290,7 +2307,7 @@ const asOfTxt=()=>{const d=new Date(D.asOf+'T12:00:00');return d.toLocaleDateStr
 const renderData=()=>{
  calc();
  const tile=([n,a,b,c,d])=>`<div><div class="num">${n}</div><div class="lbl">${T(a,b)}</div>${c?`<div class="src">${T(c,d)}</div>`:''}</div>`;
- fill('ownstats',[[usd(D.donations.amount),'Recaudado','Raised'],[usd(spent),'Entregado','Paid out'],[String(D.collectivesSupported),'Colectivos apoyados','Collectives supported']],tile);
+ fill('ownstats',[[usd(D.donations.amount),'Recaudado','Raised'],[usd(spent),'Entregado','Paid out'],[String(D.collectivesSupported),'Colectivos apoyados','Collectives supported']],tile);if($('herow'))$('herow').classList.toggle('has-money',(D.donations.amount||0)>0);if($('hw-asof'))$('hw-asof').innerHTML=T('Cifras reales al ','Real figures as of ')+asOfTxt()+'. <a href="#transparencia">'+T('Ver transparencia','See transparency')+'</a>';
  fill('metrics',[[usd(D.donations.amount),'Total recaudado','Total raised','Todo lo recibido','Everything received'],[D.donations.count.toLocaleString('en-US'),'Donativos recibidos','Donations received','Número de donativos','Number of gifts'],[usd(spent),'Total entregado','Total paid out','A colectivos y profesionales','To collectives and professionals'],[dataOk?usd(avail):'—','Fondos disponibles','Funds available','Sin comprometer','Not committed']],tile);
  fill('reach',[[String(D.collectivesSupported),'Colectivos apoyados','Collectives supported'],[String(D.projectsFunded),'Proyectos financiados','Projects funded'],[D.peopleSupported?D.peopleSupported.toLocaleString('en-US'):'—','Personas apoyadas','People supported',D.peopleSupported?'':'Se publicará cuando haya datos de los colectivos',D.peopleSupported?'':'Published once collectives report data']],tile);
  if($('asof1'))$('asof1').innerHTML=T('Al ','As of ')+asOfTxt();
