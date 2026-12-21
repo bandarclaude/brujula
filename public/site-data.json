@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-17",
  "currency": "USD",
- "donationsOpen": false,
+ "donationsOpen": true,
  "donations": {
   "count": 0,
   "amount": 0

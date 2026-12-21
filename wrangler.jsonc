@@ -8,7 +8,10 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    // Unknown addresses get public/404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    // The worker runs first on every request: it sends http:// to https://, serves the payment API
+    // and gives each page its own address and title. Everything else comes from public/.
+    "run_worker_first": true
   }
 }

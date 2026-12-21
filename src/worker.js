@@ -73,7 +73,7 @@ async function createSession(request, env) {
     submit_type: monthly ? undefined : 'auto', // submit_type is only valid for one-time payments
     integration_identifier: 'custom_embedded_web_0001',
     locale: lang,
-    return_url: `${site}/?session_id={CHECKOUT_SESSION_ID}#dona`,
+    return_url: `${site}/dona?session_id={CHECKOUT_SESSION_ID}`,
     line_items: [{
       quantity: 1,
       price_data: {
@@ -122,10 +122,92 @@ async function sessionStatus(url, env) {
   }
 }
 
+
+// ---------- Customer portal: donors manage or cancel monthly gifts themselves ----------
+let portalLogin = null; // cached login-page URL for this isolate
+async function portalLoginUrl(env) {
+  if (portalLogin) return portalLogin;
+  const list = await stripe(env, 'GET', '/billing_portal/configurations?active=true&limit=20');
+  let cfg = (list.data || []).find(c => c.login_page && c.login_page.enabled && c.login_page.url);
+  if (!cfg) {
+    cfg = await stripe(env, 'POST', '/billing_portal/configurations', {
+      business_profile: { headline: 'Brújula · Gestiona tu donativo mensual' },
+      features: {
+        subscription_cancel: { enabled: true, mode: 'immediately' },
+        payment_method_update: { enabled: true },
+        invoice_history: { enabled: true },
+      },
+      login_page: { enabled: true },
+    });
+  }
+  portalLogin = cfg.login_page.url;
+  return portalLogin;
+}
+
+function portalFallback(lang) {
+  const es = lang !== 'en';
+  const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brújula</title>
+<body style="font:17px/1.55 system-ui,sans-serif;background:#0e0e0f;color:#eee;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px">
+<main style="max-width:460px"><h1 style="font-size:26px">${es ? 'No pudimos abrir el portal' : 'We could not open the portal'}</h1>
+<p>${es ? 'Escríbenos a <a style="color:#ff7a9c" href="mailto:brujula.familia@gmail.com?subject=Cancelar%20donativo%20mensual">brujula.familia@gmail.com</a> con el correo que usaste al donar y cancelamos tu donativo mensual el mismo día.' : 'Email <a style="color:#ff7a9c" href="mailto:brujula.familia@gmail.com?subject=Cancel%20monthly%20gift">brujula.familia@gmail.com</a> from the address you used to give and we will cancel your monthly gift the same day.'}</p>
+<p><a style="color:#ff7a9c" href="/dona">${es ? 'Volver a Brújula' : 'Back to Brújula'}</a></p></main>`;
+  return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
+async function portalForSession(url, env) {
+  const id = url.searchParams.get('session_id') || '';
+  if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return null;
+  const s = await stripe(env, 'GET', `/checkout/sessions/${id}`);
+  if (!s.customer || s.mode !== 'subscription') return null;
+  const here = url.origin;
+  const site = SITES.includes(here) ? here : SITES[0];
+  const p = await stripe(env, 'POST', '/billing_portal/sessions', { customer: s.customer, return_url: `${site}/dona` });
+  return p.url;
+}
+
+// ---------- Real page addresses ----------
+const PAGES = {
+  '/mision': {
+    title: 'Nuestra misión · Brújula',
+    desc: 'Por qué existe Brújula, qué hacemos y qué no hacemos para apoyar a los colectivos de madres buscadoras en México.',
+  },
+  '/transparencia': {
+    title: 'Impacto y transparencia · Brújula',
+    desc: 'Lo que recibimos, a dónde va y cómo lo comprobamos. Cada entrega a los colectivos, publicada con su comprobante.',
+  },
+  '/dona': {
+    title: 'Cómo ayudar · Brújula',
+    desc: 'Dona una vez o cada mes a los colectivos de madres buscadoras en México. Pago seguro con Stripe. Proyecto estudiantil: no deducible de impuestos.',
+  },
+};
+
+async function servePage(request, env, path) {
+  const meta = PAGES[path];
+  const res = await env.ASSETS.fetch(new Request(new URL('/', request.url), request));
+  const canon = 'https://brujula.org.mx' + path;
+  const set = (attr, val) => ({ element(e) { e.setAttribute(attr, val); } });
+  return new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(meta.title); } })
+    .on('link[rel="canonical"]', set('href', canon))
+    .on('meta[property="og:url"]', set('content', canon))
+    .on('meta[name="description"]', set('content', meta.desc))
+    .on('meta[property="og:title"]', set('content', meta.title))
+    .on('meta[property="og:description"]', set('content', meta.desc))
+    .on('meta[name="twitter:title"]', set('content', meta.title))
+    .on('meta[name="twitter:description"]', set('content', meta.desc))
+    .transform(res);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/')) {
+    // Always use HTTPS on the real domain (Cloudflare's own setting needs dashboard access).
+    const visitor = request.headers.get('cf-visitor') || '';
+    if (url.hostname.endsWith('brujula.org.mx') && (url.protocol === 'http:' || visitor.includes('"http"'))) {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/manage') {
       const pk = env.STRIPE_PUBLISHABLE_KEY || PUBLISHABLE_KEY;
       const ready = !!(env.STRIPE_SECRET_KEY && pk);
       if (url.pathname === '/api/config' && request.method === 'GET')
@@ -139,6 +221,20 @@ export default {
       if (url.pathname === '/api/session-status' && request.method === 'GET') return sessionStatus(url, env);
       return json({ error: 'not_found' }, 404);
     }
+
+    if (url.pathname === '/api/manage' && request.method === 'GET') {
+      const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'es';
+      try {
+        const direct = url.searchParams.get('session_id') ? await portalForSession(url, env) : null;
+        return Response.redirect(direct || await portalLoginUrl(env), 303);
+      } catch (e) {
+        return portalFallback(lang);
+      }
+    }
+    const clean = url.pathname.replace(/\/+$/, '') || '/';
+    if (clean !== url.pathname && PAGES[clean]) return Response.redirect(new URL(clean + url.search, url).toString(), 301);
+    if (url.pathname === '/inicio' || url.pathname === '/index.html') return Response.redirect(new URL('/' + url.search, url).toString(), 301);
+    if (PAGES[url.pathname]) return servePage(request, env, url.pathname);
     return env.ASSETS.fetch(request);
   },
 };
