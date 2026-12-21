@@ -1570,6 +1570,12 @@ html[data-theme=light] .hw-rows i{background:linear-gradient(90deg,#8c1d40 var(-
  .paddles{display:none!important}
 }
 @media(max-width:760px){#mm-b{display:none!important}}
+.live .live-empty{display:none}
+.live.is-empty .live-l>*:not(.live-empty){display:none!important}
+.live.is-empty .live-empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;height:100%;min-height:220px}
+.live-empty .le-k{font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.live-empty .le-t{margin:0;color:var(--mute,#a1a1a6);font-size:15.5px;line-height:1.5;max-width:34ch}
+.live-empty .btn{margin-top:6px}
 .rc-ov{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rcFade .35s ease both;overflow:hidden}
 .rc-ov.out{animation:rcFade .35s ease reverse both}
 .rc{position:relative;width:min(440px,100%);background:#1c1c1e;color:#fff;border-radius:28px;padding:34px 30px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(179,48,90,.55),0 0 0 1px rgba(255,255,255,.08);animation:rcUp .6s cubic-bezier(.2,.9,.25,1.15) both}
@@ -2036,6 +2042,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
    <div class="live-badge" id="lv-badge" hidden><span class="es">EJEMPLO · DATOS FICTICIOS · no son donativos reales</span><span class="en">EXAMPLE · FICTIONAL DATA · not real donations</span></div>
    <div class="live-grid">
     <div class="live-l">
+     <div class="live-empty"><p class="le-k"><span class="es">Aún no hay donativos</span><span class="en">No gifts yet</span></p><p class="le-t"><span class="es">Cuando llegue el primero, aquí verás el total, cuántos donativos hay y desde qué países, al momento y sin nombres.</span><span class="en">When the first one arrives, you'll see the total, how many gifts and from which countries here, live and without names.</span></p><a class="btn p" href="#dona"><span class="es">Haz el primer donativo</span><span class="en">Make the first gift</span></a></div>
      <p class="lk"><span class="es">Recaudado</span><span class="en">Raised</span></p>
      <p class="live-total" id="lv-total">US$0</p>
      <div class="lv-tiles">
@@ -2107,7 +2114,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
     <form class="tx-card ts-form" id="ts-form" novalidate><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true">
      <h3><span class="es">Comparte tu testimonio</span><span class="en">Share your testimony</span></h3>
      <div class="ts-warn"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.5"/></svg><span><span class="es"><b>No escribas nombres, lugares, fechas ni detalles de casos o búsquedas</b>, tuyos ni de nadie más. Si tienes información sobre una persona desaparecida, repórtala a la <a href="https://www.gob.mx/cnb">Comisión Nacional de Búsqueda</a>.</span><span class="en"><b>Don't include names, places, dates or details of cases or searches</b>, yours or anyone else's. If you have information about a missing person, report it to the <a href="https://www.gob.mx/cnb">National Search Commission</a>.</span></span></div>
-     <div class="f"><label for="ts-role"><span class="es">Soy</span><span class="en">I am</span></label><select id="ts-role"><option value="fam">Familiar de una persona desaparecida / Relative of a missing person</option><option value="vol">Voluntaria o voluntario / Volunteer</option><option value="don">Donante / Donor</option><option value="ally">Organización aliada / Partner organization</option><option value="oth">Otra / Other</option></select></div>
+     <div class="f"><label for="ts-role"><span class="es">Soy</span><span class="en">I am</span></label><select id="ts-role"><option value="fam" data-es="Familiar de una persona desaparecida" data-en="Relative of a missing person">Familiar de una persona desaparecida</option><option value="vol" data-es="Voluntaria o voluntario" data-en="Volunteer">Voluntaria o voluntario</option><option value="don" data-es="Donante" data-en="Donor">Donante</option><option value="ally" data-es="Organización aliada" data-en="Partner organization">Organización aliada</option><option value="oth" data-es="Otra" data-en="Other">Otra</option></select></div>
      <div class="f"><label for="ts-text"><span class="es">Tu testimonio</span><span class="en">Your testimony</span></label><textarea id="ts-text" rows="5" maxlength="1200" required aria-describedby="ts-count"></textarea><small class="ts-count" id="ts-count">0 / 1200</small></div>
      <div class="f"><label for="ts-sig"><span class="es">Cómo firmar (opcional)</span><span class="en">How to sign (optional)</span></label><input id="ts-sig" maxlength="40" placeholder="Una madre buscadora"></div>
      <label class="chk ts-ok"><input type="checkbox" id="ts-consent" required><span><span class="es">Acepto que se publique en este sitio, sin mi nombre, si el equipo lo aprueba. Puedo pedir que se retire en cualquier momento.</span><span class="en">I agree it may be published on this site, without my name, if the team approves it. I can ask for it to be removed at any time.</span></span></label>
@@ -2120,7 +2127,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
     <ul class="ts-q" id="ts-q"></ul>
    </div>
   </section>
-  <nav class="next" aria-label="Siguiente"><a href="#dona"><small><span class="es">Siguiente</span><span class="en">Next</span></small><b><span class="es">Participa</span><span class="en">Get involved</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a><a href="#dona" class="dk"><small><span class="es">Listo para ayudar</span><span class="en">Ready to help</span></small><b><span class="es">Donar</span><span class="en">Give</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></nav>
+  <nav class="next" aria-label="Siguiente"><a href="#dona"><small><span class="es">Siguiente</span><span class="en">Next</span></small><b><span class="es">Cómo ayudar</span><span class="en">How to help</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a><a href="#dona" class="dk"><small><span class="es">Listo para ayudar</span><span class="en">Ready to help</span></small><b><span class="es">Donar</span><span class="en">Give</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></nav>
  </div>
 </section>
 
@@ -2214,7 +2221,7 @@ html.gf-lock,html.gf-lock body{overflow:hidden}
    <form id="ct"><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="f"><label for="ct-n"><span class="es">Nombre</span><span class="en">Name</span></label><input id="ct-n" autocomplete="name" required></div>
     <div class="f"><label for="ct-e"><span class="es">Correo</span><span class="en">Email</span></label><input id="ct-e" type="email" autocomplete="email" required></div>
-    <div class="f"><label for="ct-t"><span class="es">Soy</span><span class="en">I am</span></label><select id="ct-t"><option value="ind">Persona / Individual</option><option value="biz">Empresa / Business</option><option value="fdn">Fundación / Foundation</option><option value="edu">Escuela o universidad / School or university</option><option value="vol">Voluntariado / Volunteer</option><option value="med">Medios / Press</option></select></div>
+    <div class="f"><label for="ct-t"><span class="es">Soy</span><span class="en">I am</span></label><select id="ct-t"><option value="ind" data-es="Persona" data-en="Individual">Persona</option><option value="biz" data-es="Empresa" data-en="Business">Empresa</option><option value="fdn" data-es="Fundación" data-en="Foundation">Fundación</option><option value="edu" data-es="Escuela o universidad" data-en="School or university">Escuela o universidad</option><option value="vol" data-es="Voluntariado" data-en="Volunteer">Voluntariado</option><option value="med" data-es="Medios" data-en="Press">Medios</option></select></div>
     <div class="f"><label for="ct-m"><span class="es">Mensaje</span><span class="en">Message</span></label><textarea id="ct-m" rows="4"></textarea></div>
     
     <button class="btn p" type="submit" style="width:100%"><span class="es">Enviar</span><span class="en">Send</span></button>
@@ -2617,7 +2624,7 @@ const demoSet=()=>{const now=Date.now(),a=[];for(let i=0;i<140;i++)a.push(mk(i*5
 /* render numbers + feed */
 const render=()=>{const g=gifts,sum=g.reduce((a,x)=>a+x.amount,0),n=g.length,m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
  const month=g.filter(x=>new Date(x.at)>=m0).reduce((a,x)=>a+x.amount,0);const cs=new Set(g.map(x=>x.country));
- $('lv-total').textContent=money(sum);$('lv-n').textContent=n.toLocaleString(es()?'es-MX':'en-US');$('lv-avg').textContent=money(n?sum/n:0);$('lv-month').textContent=money(month);$('lv-c').textContent=cs.size;
+ $('lv-total').textContent=money(sum);{const lv=$('en-vivo');if(lv)lv.classList.toggle('is-empty',n===0)}$('lv-n').textContent=n.toLocaleString(es()?'es-MX':'en-US');$('lv-avg').textContent=money(n?sum/n:0);$('lv-month').textContent=money(month);$('lv-c').textContent=cs.size;
  const st=$('lv-st');st.classList.toggle('on',true);st.textContent=demo?(es()?'Ejemplo en movimiento':'Example running'):D.donationsOpen?(es()?'En vivo':'Live'):(es()?'En vivo':'Live');
  const days=30,b=new Array(days).fill(0),t0=Date.now()-days*864e5;g.forEach(x=>{const k=Math.floor((new Date(x.at)-t0)/864e5);if(k>=0&&k<days)b[k]+=x.amount});const mx=Math.max(1,...b);
  const pts=b.map((v,i)=>[i*(300/(days-1)),60-v/mx*52]);const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
@@ -2715,5 +2722,6 @@ addEventListener('bj-lang',()=>{renderList();renderQ()});new MutationObserver(()
  }catch(e){clearTimeout(tm);state='off';renderList()}})();
 })();
 </script>
+<script>(()=>{const set=()=>{const en=document.documentElement.dataset.l==='en';document.querySelectorAll('option[data-es]').forEach(o=>{o.textContent=en?o.dataset.en:o.dataset.es})};set();addEventListener('bj-lang',set);new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-l']})})();</script>
 </body>
 </html>
