@@ -1881,6 +1881,84 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
  .tx-steps li>span:first-child{gap:2px}
  .fchip-t{font-size:15px!important;line-height:1.3}
 }
+
+/* ===== CLEAN PASS 22 Dec: calmer donate panel, one surface style site-wide ===== */
+:root{--surf:light-dark(#fff,#161618);--surf2:light-dark(#f4f4f5,#1f1f22);--hair:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.07));--r-card:24px}
+/* site-wide: flat surfaces, one hairline, no stacked shadows or tinted outlines */
+.card,.tx-card,.hp-way,.faq,.summary,.close,.next a,.who-facts,.rep-card,.inits.hrow>*,.band #stats.hrow>*,.how .demo-steps>li,.tx-flow>li,.tx-reach>div,.tx-needs>*,.tx-rules>*,.tp .card{box-shadow:inset 0 0 0 1px var(--hair)!important;border:0!important}
+.card:hover,.tx-card:hover,.tx-reach>div:hover{transform:none!important}
+/* donate: two separate cards, summary sticks */
+.hp-give{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)!important;gap:20px!important;background:none!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important;align-items:start}
+.hp-form{background:var(--surf)!important;border-radius:var(--r-card)!important;box-shadow:inset 0 0 0 1px var(--hair)!important;padding:clamp(22px,3vw,34px)!important;gap:0!important}
+.hp-give>aside{background:none!important;border:0!important;height:auto!important;position:sticky;top:92px}
+.hp-give>aside .summary{position:static!important;background:var(--surf)!important;border-radius:var(--r-card)!important;box-shadow:inset 0 0 0 1px var(--hair)!important;padding:clamp(22px,2.6vw,30px)!important;clip-path:none!important}
+.hp-g{border-top:0!important;padding:0 0 22px!important;gap:12px!important}
+.dn-h{margin:0 0 4px!important;font:650 22px/1.2 'Bricolage Grotesque',sans-serif!important;color:var(--ink)}
+.hp-form .flabel,.hp-form label{font-size:14px!important;font-weight:600!important;color:var(--mute)!important;letter-spacing:0!important}
+.hp-form .f{display:grid;gap:8px}
+/* controls: one height, one radius, soft fills */
+.hp-form input:not([type=checkbox]):not([type=radio]),.hp-form select{min-height:50px!important;border-radius:14px!important;background:var(--surf2)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--hair)!important;font-size:16px!important}
+.hp-form input:focus-visible,.hp-form select:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+#freq{background:var(--surf2)!important;border-radius:14px!important;padding:4px!important;box-shadow:none!important;min-height:50px}
+#freq button{border-radius:11px!important;min-height:42px!important;font-weight:600!important}
+#freq button[aria-pressed=true]{background:light-dark(#fff,#3a3a3e)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important}
+.amts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.amts button{min-height:52px!important;border-radius:14px!important;background:var(--surf2)!important;border:0!important;box-shadow:none!important;font:650 17px/1 'Bricolage Grotesque',sans-serif!important;color:var(--ink)!important}
+.amts button[aria-pressed=true]{background:var(--pill)!important;color:#fff!important;box-shadow:none!important}
+/* where it goes: compact two-column chips, title only */
+#lines{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#lines label{min-height:50px!important;padding:12px 14px!important;border-radius:14px!important;background:var(--surf2)!important;border:0!important;box-shadow:none!important;align-items:center!important}
+#lines label small,#lines label .d,#lines label span>span+small{display:none!important}
+#lines label:has(input:checked){box-shadow:inset 0 0 0 2px light-dark(#8c1d40,#e0457b)!important;background:light-dark(#fbf1f4,#2a1820)!important}
+#lines input{accent-color:light-dark(#8c1d40,#e0457b)}
+/* optional extras folded away */
+.dn-opt{padding-bottom:18px!important}
+.dn-more{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.dn-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-size:15px;font-weight:600;color:var(--mute)}
+.dn-more summary::-webkit-details-marker{display:none}
+.dn-more summary::after{content:"+";font:400 22px/1 system-ui;color:var(--acc);transition:transform .25s}
+.dn-more[open] summary::after{transform:rotate(45deg)}
+.dn-more-b{display:grid;gap:14px;padding:4px 0 18px}
+.dn-more .chk{background:var(--surf2)!important;border-radius:14px!important}
+/* pay */
+#dn-go{width:100%;min-height:56px!important;border-radius:16px!important;font:650 17px/1 'Bricolage Grotesque',sans-serif!important;background:var(--pill)!important;color:#fff!important;box-shadow:none!important}
+#dn-go:hover{filter:brightness(1.06)}
+.dn-secure{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.dn-secure .ic{width:15px;height:15px;stroke:currentColor}
+.pay-who{background:none!important;padding:12px 0 0!important;border-top:1px solid var(--hair);border-radius:0!important;margin-top:16px!important;font-size:14px!important;color:var(--mute)!important}
+#checkout-form{margin-top:18px;padding:0;background:none;border-radius:0}
+#checkout-form.co-emb{padding:12px;background:#fff;border-radius:18px}
+/* summary: amount, one stacked bar, legend */
+.summary .k{font-size:14px!important;font-weight:600!important}
+.summary .amt{font:700 clamp(38px,3.6vw,50px)/1 'Bricolage Grotesque',sans-serif!important;letter-spacing:-.03em!important;margin:8px 0 6px!important}
+.summary #sum-t{font-size:15px!important;margin-bottom:18px!important}
+.sb-bar{display:flex;gap:3px;height:10px;border-radius:6px;overflow:hidden;margin:0 0 16px}
+.sb-bar i{display:block;height:100%;border-radius:3px}
+.sb-0{background:var(--pill)}.sb-1{background:light-dark(#c0607f,#a8506f)}.sb-2{background:light-dark(#c9c9cf,#5a5a60)}
+.sb-l{list-style:none;margin:0;padding:0;display:grid}
+.sb-l li{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--body,var(--ink))}
+.sb-l li:first-child{border-top:0}
+.sb-l small{color:var(--mute);font-size:13px;margin-left:4px}
+.sb-l b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.sb-d{width:10px;height:10px;border-radius:3px;background:var(--hair)}
+.sb-fee{color:var(--mute)!important}.sb-fee b{color:var(--mute)!important;font-weight:500!important}
+.summary .note{font-size:13.5px!important;border-top:1px solid var(--hair)!important;margin-top:14px!important;padding-top:14px!important}
+.dn-more{box-shadow:none!important;border-radius:0!important;padding:0!important;background:none!important;border-left:0!important;border-right:0!important}
+#tabs{background:var(--surf2)!important;border-radius:14px!important;padding:4px!important;box-shadow:none!important}
+#tabs button{border-radius:11px!important;font-weight:600!important}
+#tabs button[aria-selected=true]{background:light-dark(#fff,#3a3a3e)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important}
+/* one heading style everywhere: title, then a plain subtitle (no grey run-on headline) */
+.sec-h{margin-bottom:clamp(20px,2.4vw,32px)!important}
+.sec-h h2{display:block!important;margin:0!important}
+.sec-h h2::after{content:none!important}
+.sec-h p{display:block!important;margin:10px 0 0!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important;color:var(--mute)!important;max-width:620px}
+.hp-pm{display:none!important}
+.hp-form .f,.hp-form .hp-g>*{border:0!important;padding-top:0!important;padding-bottom:0!important;margin:0!important}
+.hp-form .hp-g{gap:18px!important}
+.hp-form .dn-h{padding:0!important;border:0!important}
+.sb-d.sb-0{background:var(--pill)}.sb-d.sb-1{background:light-dark(#c0607f,#a8506f)}.sb-d.sb-2{background:light-dark(#c9c9cf,#5a5a60)}
+@media(max-width:980px){.hp-give{grid-template-columns:1fr!important}.hp-give>aside{position:static}}
+@media(max-width:520px){.amts{grid-template-columns:1fr 1fr!important}#lines{grid-template-columns:1fr!important}}
 </style>
 <noscript><style>.page{display:block!important}.motion [data-reveal]{opacity:1!important;transform:none!important}#menu,#lang,#theme{display:none!important}</style></noscript>
 <style media="print">header,.proto,.sheet,.next,.jump,#nl,.close,footer .legal{display:none!important}.page{display:none}.page.on{display:block}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff;color:#000}a{color:#000;text-decoration:underline}</style>
@@ -2218,17 +2296,16 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   <form id="dn" class="hp-form" data-reveal>
    <h2 class="sr"><span class="es">Formulario de donativo</span><span class="en">Donation form</span></h2>
    
-   <fieldset class="hp-g"><div class="hp-step"><span class="hp-n">1</span><h3><span class="es">Elige el monto</span><span class="en">Choose the amount</span></h3></div>
+   <fieldset class="hp-g"><h3 class="dn-h"><span class="es">Haz tu donativo</span><span class="en">Make your gift</span></h3>
    <div class="f"><span class="flabel"><span class="es">Frecuencia</span><span class="en">Frequency</span></span><div class="seg" id="freq"><button type="button" data-v="m" aria-pressed="true"><span class="es">Mensual</span><span class="en">Monthly</span></button><button type="button" data-v="o" aria-pressed="false"><span class="es">Una vez</span><span class="en">One time</span></button></div></div>
    <div class="f"><span class="flabel"><span class="es">Monto</span><span class="en">Amount</span></span><div class="amts" id="amts"></div></div>
    <div style="display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px" class="f">
     <div style="display:grid;gap:8px"><label for="dn-o"><span class="es">Otro monto</span><span class="en">Other amount</span></label><input id="dn-o" type="number" min="1" inputmode="decimal"></div>
     <div style="display:grid;gap:8px"><label for="dn-c"><span class="es">Moneda</span><span class="en">Currency</span></label><select id="dn-c"><option>USD</option><option>MXN</option><option>EUR</option></select></div></div>
    </fieldset>
-   <fieldset class="hp-g"><div class="hp-step"><span class="hp-n">2</span><h3><span class="es">A dónde va</span><span class="en">Where it goes</span></h3></div>
-   <div class="f"><span class="flabel"><span class="es">Línea de apoyo</span><span class="en">Where it goes</span></span><div class="opts" id="lines"></div></div>
+   <fieldset class="hp-g"><div class="f"><span class="flabel"><span class="es">A dónde va</span><span class="en">Where it goes</span></span><div class="opts" id="lines"></div></div>
    </fieldset>
-   <fieldset class="hp-g"><div class="hp-step"><span class="hp-n">3</span><h3><span class="es">Sobre ti</span><span class="en">About you</span></h3></div>
+   <fieldset class="hp-g dn-opt"><details class="dn-more"><summary><span class="es">Opcional: desde dónde donas y privacidad</span><span class="en">Optional: where you give from and privacy</span></summary><div class="dn-more-b">
    <div class="f loc"><span class="flabel"><span class="es">¿Desde dónde donas?</span><span class="en">Where are you giving from?</span> <small class="opt"><span class="es">(opcional)</span><span class="en">(optional)</span></small></span>
     <div class="loc-g">
      <div style="display:grid;gap:8px"><label for="dn-country"><span class="es">País</span><span class="en">Country</span></label><select id="dn-country" name="country" autocomplete="country"></select></div>
@@ -2237,8 +2314,8 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
     <p class="loc-n"><span class="es">Solo para totales anónimos por país y ciudad.</span><span class="en">Only for anonymous totals by country and city.</span></p>
    </div>
    <label class="chk"><input type="checkbox" id="dn-a" checked><span><span class="es">No mostrar mi nombre públicamente</span><span class="en">Don't show my name publicly</span></span></label>
-   </fieldset>
-   <fieldset class="hp-g"><div class="hp-step"><span class="hp-n">4</span><h3><span class="es">Paga de forma segura</span><span class="en">Pay securely</span></h3></div>
+   </div></details></fieldset>
+   <fieldset class="hp-g hp-pm" hidden><div class="hp-step"><span class="hp-n">4</span><h3><span class="es">Paga de forma segura</span><span class="en">Pay securely</span></h3></div>
    <div class="f"><span class="flabel" id="pm-l"><span class="es">Forma de pago</span><span class="en">Payment method</span></span>
     <div class="pm" role="radiogroup" aria-labelledby="pm-l">
      <label class="pm-o"><input type="radio" name="pm" value="card"><span class="pm-c"><span class="pm-ci"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ic"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="pm-t"><span class="es">Tarjeta</span><span class="en">Card</span></span></span></label>
@@ -2249,10 +2326,11 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
     <p class="pm-s"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><span class="es">Pagas en el formulario seguro de Stripe. Los datos de tu tarjeta van directo a Stripe; nosotros nunca los vemos.</span><span class="en">You pay in Stripe's secure form. Your card details go straight to Stripe; we never see them.</span></span></p>
    </div>
    </fieldset>
-   <button class="btn g" type="submit" id="dn-go" style="width:100%;min-height:54px;font-size:17px"></button>
+   <button class="btn g" type="submit" id="dn-go"></button>
+   <p class="dn-secure"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><span class="es">Pago seguro con Stripe. Nunca vemos los datos de tu tarjeta.</span><span class="en">Secure payment with Stripe. We never see your card details.</span></span></p>
    <p class="pay-who"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b><span class="es">Somos un proyecto estudiantil.</span><span class="en">We are a student-run project.</span></b> <span class="es">Todavía no somos una organización registrada, así que tu donativo no es deducible de impuestos. Stripe te envía el recibo por correo.</span><span class="en">We are not a registered organization yet, so your gift is not tax-deductible. Stripe emails you the receipt.</span></span></p>
    <p class="ts-msg bad" id="co-err" role="alert" aria-live="assertive"></p>
-   <div id="checkout-form" hidden style="margin-top:16px;padding:16px;border-radius:18px;background:#fff"></div>
+   <div id="checkout-form" hidden></div>
    <div class="msg" id="co-done" role="status" aria-live="polite"></div>
    
    <div class="msg" id="dn-ok" role="status" aria-live="polite"><b><span class="es">Estamos conectando el pago seguro.</span><span class="en">We are connecting secure checkout.</span></b><span class="es">No se ha hecho ningún cobro. Déjanos tu correo y te avisaremos en cuanto puedas completar tu donativo.</span><span class="en">Nothing has been charged. Leave your email and we will let you know as soon as you can complete your gift.</span> <a href="/" data-jump="nl-e"><span class="es">Dejar mi correo</span><span class="en">Leave my email</span></a></div>
@@ -2499,7 +2577,8 @@ function sum(bump){const c=$('dn-c').value,o=parseFloat($('dn-o').value),a=o>0?o
  if(window.__pmupd)window.__pmupd();else $('dn-go').textContent=lang==='es'?'Pagar con tarjeta':'Pay by card';$('dn-o').placeholder=lang==='es'?'p. ej. 40':'e.g. 40';
  const rows=ln[0]==='g'?split:[[90,ln[1],ln[2]],[10,'Operación','Operations']];if(ln[0]!=='g')$('sum-t').textContent=lang==='es'?`${ln[1]}: el 90% iría a esta línea y el 10% a operación (propuesto).`:`${ln[2]}: 90% would go to this line and 10% to operations (proposed).`;
  const fp=(D.planning&&D.planning.assumedFeePct)||0,fee=Math.round(a*fp)/100,net=a-fee;
- $('sum-b').innerHTML=`<div class="r"><div class="h"><span>${T('Comisiones (estimado '+fp+'%)','Fees (estimated '+fp+'%)')}</span><b>${sym[c]}${money(fee)}</b></div><div class="tr"><div class="fl" style="--w:${fp}%;background:var(--faint)"></div></div></div>`+rows.map(([v,e,n],i)=>{const part=i<rows.length-1?Math.round(net*v)/100:Math.round((net-rows.slice(0,-1).reduce((t,[w])=>t+Math.round(net*w)/100,0))*100)/100;return `<div class="r"><div class="h"><span>${T(e.split(':')[0],n.split(':')[0])}</span><b>${sym[c]}${money(part)}</b></div><div class="tr"><div class="fl" style="--w:${v}%"></div></div></div>`}).join('')}
+ {const parts=rows.map(([v,e,n],i)=>{const part=i<rows.length-1?Math.round(net*v)/100:Math.round((net-rows.slice(0,-1).reduce((t,[w])=>t+Math.round(net*w)/100,0))*100)/100;return [v,T(e.split(':')[0],n.split(':')[0]),part]});
+ $('sum-b').innerHTML=`<div class="sb-bar" aria-hidden="true">${parts.map(([v],i)=>`<i class="sb-${i}" style="flex:${v}"></i>`).join('')}</div><ul class="sb-l">${parts.map(([v,l,pt],i)=>`<li><span class="sb-d sb-${i}"></span><span class="sb-t">${l} <small>${v}%</small></span><b>${sym[c]}${money(pt)}</b></li>`).join('')}<li class="sb-fee"><span class="sb-d"></span><span class="sb-t">${T('Comisión de Stripe (estimada)','Stripe fee (estimated)')} <small>${fp}%</small></span><b>${sym[c]}${money(fee)}</b></li></ul>`}}
 $('freq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;freq=b.dataset.v;[...$('freq').children].forEach(x=>x.setAttribute('aria-pressed',x===b));sum(1)});
 $('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;amt=+b.dataset.a;$('dn-o').value='';[...$('amts').children].forEach(x=>x.setAttribute('aria-pressed',x===b));sum(1)});
 $('dn-c').addEventListener('change',()=>{amt=sets[$('dn-c').value][1];drawAmts();sum(1)});
@@ -2524,9 +2603,9 @@ async function startCheckout(){const box=$('checkout-form'),err=$('co-err');err.
   if(window.__bjCheckout){try{window.__bjCheckout.destroy()}catch(e){}window.__bjCheckout=null}
   box.replaceChildren();box.hidden=false;
   const show=()=>box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  const mountEmbedded=async cs=>{const ec=await stripe.createEmbeddedCheckoutPage({fetchClientSecret:()=>Promise.resolve(cs)});window.__bjCheckout=ec;ec.mount('#checkout-form');show()};
+  const mountEmbedded=async cs=>{const ec=await stripe.createEmbeddedCheckoutPage({fetchClientSecret:()=>Promise.resolve(cs)});$('checkout-form').classList.add('co-emb');window.__bjCheckout=ec;ec.mount('#checkout-form');show()};
   if(j.ui==='form'&&stripe.initCheckoutFormSdk){try{
-   const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
+   const appearance=(()=>{const dk=document.documentElement.dataset.theme!=='light';return {theme:dk?'night':'stripe',labels:'above',inputs:'spaced',variables:dk?{colorPrimary:'#b3305a',colorBackground:'#1c1c1e',colorText:'#f2f2f7',colorTextSecondary:'#a1a1a6',colorTextPlaceholder:'#6e6e73',colorDanger:'#ff6b6b',colorSuccess:'#30d158',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontSizeBase:'16px',borderRadius:'12px',spacingUnit:'4px'}:{colorPrimary:'#8c1d40',colorBackground:'#ffffff',colorText:'#111111',colorTextSecondary:'#6e6e73',colorDanger:'#c62828',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontSizeBase:'16px',borderRadius:'12px',spacingUnit:'4px'},rules:{'.Input':{boxShadow:'none'},'.Tab':{boxShadow:'none'}}}})();
    const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(j.client_secret),appearance});
    const form=checkout.createForm({layout:'expanded'});form.mount('#checkout-form');show();
    const la=await checkout.loadActions();if(la.type!=='success')throw new Error('loadActions');
@@ -2559,9 +2638,9 @@ window.__showReceipt=showReceipt;/* when the sponsor's processor exists: set liv
 $('dn').addEventListener('submit',e=>{e.preventDefault();const m=(document.querySelector('input[name=pm]:checked')||{}).value||'card';if(PAY.live||PAYTEST){startCheckout();return}if(PAY.live&&PAY.checkoutUrl){const q=new URLSearchParams({amount:($('dn-o').value||($('sum-a').textContent||'').replace(/[^0-9.]/g,'')),currency:$('dn-c').value,method:m,country:($('dn-country')||{}).value||'',city:(($('dn-city')||{}).value||'').trim()});location.href=PAY.checkoutUrl+(PAY.checkoutUrl.includes('?')?'&':'?')+q;return}$('dn-ok').classList.add('on');$('dn-ok').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
 (()=>{const ap=!!(window.ApplePaySession&&ApplePaySession.canMakePayments&&(()=>{try{return ApplePaySession.canMakePayments()}catch(e){return false}})());const n=$('pm-n'),b=$('dn-go');
 const upd=()=>{const es=document.documentElement.dataset.l!=='en';const m=(document.querySelector('input[name=pm]:checked')||{}).value;b.classList.toggle('apbtn',m==='applepay');
-b.textContent=m==='applepay'?(es?'Pagar con Apple Pay':'Pay with Apple Pay'):(es?'Pagar con tarjeta':'Pay by card');
+{const sa=(($('sum-a')||{}).textContent||'').trim();b.textContent=(es?'Donar ':'Give ')+sa;}
 n.textContent=m==='applepay'?(ap?(es?'Apple Pay está disponible en este dispositivo.':'Apple Pay is available on this device.'):(es?'Apple Pay funciona en Safari en iPhone, iPad y Mac. En este navegador, elige tarjeta.':'Apple Pay works in Safari on iPhone, iPad and Mac. In this browser, choose card.')):''};
-if(!ap){const c=document.querySelector('input[name=pm][value=card]');if(c)c.checked=true}
+{const c=document.querySelector('input[name=pm][value=card]');if(c)c.checked=true}
 document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change',upd));new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['data-l']});upd();window.__pmupd=upd})();
 const PL=(a,b)=>document.documentElement.dataset.l==='en'?b:a;const MAIL='brujula.familia@gmail.com',mto=(sub,body)=>{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};window.__mto=mto;
 /* Direct sending: messages go to brujula.familia@gmail.com through Web3Forms (web3forms.com).
