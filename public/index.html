@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7">
+
 <meta name="format-detection" content="telephone=no">
-<script>try{var t=localStorage.getItem("bj-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("bj-theme3")||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Brújula · Dona para Las Madres Buscadoras</title>
 <link rel="canonical" href="https://brujula.org.mx/">
 <meta property="og:url" content="https://brujula.org.mx/">
@@ -1952,6 +1952,10 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 .sec-h h2{display:block!important;margin:0!important}
 .sec-h h2::after{content:none!important}
 .sec-h p{display:block!important;margin:10px 0 0!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important;color:var(--mute)!important;max-width:620px}
+/* always-dark panels keep light text in light mode */
+.live .live-empty .le-k,.live .live-empty .le-k *{color:#fff!important}
+.live .live-empty .le-t,.live .live-empty .le-t *{color:rgba(255,255,255,.72)!important}
+.ts-empty h3{color:#fff!important}
 .hp-pm{display:none!important}
 .hp-form .f,.hp-form .hp-g>*{border:0!important;padding-top:0!important;padding-bottom:0!important;margin:0!important}
 .hp-form .hp-g{gap:18px!important}
@@ -2698,23 +2702,23 @@ addEventListener('popstate',route);
 window.bjNav=navTo;
 addEventListener('hashchange',route);
 
-const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('bj-theme2',t)}catch(e){}};
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('bj-theme3',t)}catch(e){}};
 document.querySelectorAll('.themebtn').forEach(b=>b.addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('hd').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}));
-{let t=null;try{t=localStorage.getItem('bj-theme2')}catch(e){}setTheme(t||'dark')}
+{let t=null;try{t=localStorage.getItem('bj-theme3')}catch(e){}setTheme(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t||'light'));if(t==='auto')try{localStorage.setItem('bj-theme3','auto')}catch(e){}}
 drawAmts();setLang(lang);route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(()=>{const b=document.getElementById('morestats'),st=document.getElementById('stats');if(b&&st)b.addEventListener('click',()=>{st.classList.add('all');b.setAttribute('aria-expanded','true');b.hidden=true})})()</script>
 <script>(()=>{const R=document.documentElement,b=document.getElementById('mm-b'),m=document.getElementById('mm');if(!b||!m)return;
-const sync=()=>{m.querySelectorAll('[data-setlang]').forEach(x=>x.setAttribute('aria-pressed',R.dataset.l===x.dataset.setlang));let t=null;try{t=localStorage.getItem('bj-theme2')}catch(e){}m.querySelectorAll('[data-settheme]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.settheme==='auto'?!t:t===x.dataset.settheme))};
+const sync=()=>{m.querySelectorAll('[data-setlang]').forEach(x=>x.setAttribute('aria-pressed',R.dataset.l===x.dataset.setlang));let t=null;try{t=localStorage.getItem('bj-theme3')}catch(e){}m.querySelectorAll('[data-settheme]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.settheme==='auto'?t==='auto':(t||'light')===x.dataset.settheme))};
 const open=o=>{b.setAttribute('aria-expanded',o);if(o){sync();m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));m.querySelector('.mm-i').focus()}else{m.classList.remove('on');setTimeout(()=>{if(b.getAttribute('aria-expanded')==='false')m.hidden=true},200)}};
 b.addEventListener('click',e=>{e.stopPropagation();open(b.getAttribute('aria-expanded')!=='true')});
 document.addEventListener('click',e=>{if(e.isTrusted&&!m.contains(e.target)&&!b.contains(e.target)&&b.getAttribute('aria-expanded')==='true')open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){open(false);b.focus()}});
 m.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const it=[...m.querySelectorAll('.mm-i')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()});
 m.querySelectorAll('[data-setlang]').forEach(x=>x.addEventListener('click',()=>{if(R.dataset.l!==x.dataset.setlang)document.getElementById('lang').click();sync()}));
-m.querySelectorAll('[data-settheme]').forEach(x=>x.addEventListener('click',()=>{const v=x.dataset.settheme;if(v==='auto'){try{localStorage.removeItem('bj-theme2')}catch(e){}R.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{R.dataset.theme=v;try{localStorage.setItem('bj-theme2',v)}catch(e){}}sync()}));
+m.querySelectorAll('[data-settheme]').forEach(x=>x.addEventListener('click',()=>{const v=x.dataset.settheme;if(v==='auto'){try{localStorage.setItem('bj-theme3','auto')}catch(e){}R.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{R.dataset.theme=v;try{localStorage.setItem('bj-theme3',v)}catch(e){}}sync()}));
 m.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>{open(false);(window.bjNav?window.bjNav(x.dataset.go):location.hash=x.dataset.go);setTimeout(()=>{const t=document.getElementById(x.dataset.to);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true})}},600)}));
 m.querySelectorAll('a.mm-i').forEach(x=>x.addEventListener('click',()=>open(false)));
 /* header hairline + reading bar */
