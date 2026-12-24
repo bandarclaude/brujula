@@ -1963,6 +1963,17 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 .sb-d.sb-0{background:var(--pill)}.sb-d.sb-1{background:light-dark(#c0607f,#a8506f)}.sb-d.sb-2{background:light-dark(#c9c9cf,#5a5a60)}
 @media(max-width:980px){.hp-give{grid-template-columns:1fr!important}.hp-give>aside{position:static}}
 @media(max-width:520px){.amts{grid-template-columns:1fr 1fr!important}#lines{grid-template-columns:1fr!important}}
+
+/* ===== LESS TEXT 24 Dec: keep one idea per section ===== */
+.cut,.cut-next+.card,.duo-b,#ayudar-otras .hp-h p,.jump,.statement,.sec.who .sec-h p,.duo-b .sec-h p,.close .sub,.fc-l p,.fc-r p,.fc-l .fc-t+*,.inits.hrow a small,.inits.hrow a p,
+#s-familias,#s-familias+.card,#s-sistema,#s-sistema+.card,#s-sistema+.card+.note,#p-mision .note.c,#verify,#verify+*,#m-enfoque p,
+.tx-hero .sub,#lv-note,.live-sub,#rules,#i-needs .tx-h p,#needs small,#needs p,#i-avances .tx-h p,.tx-steps small,#s-registro .tx-h p,#i-colectivos,#t-informes>.tx-card:nth-child(2),
+#testimonios .tx-h p,.ts-empty p,.ts-empty ol,.ts-empty ul,
+.hp-hero .sub,.hp-ways small,#contacto .hp-ct>p:first-child,#sum-t{display:none!important}
+#p-mision .card .cols>div:has(#verify){display:none!important}
+#p-mision .card .cols:has(#verify){grid-template-columns:1fr!important}
+#t-informes{grid-template-columns:1fr 1fr!important}
+@media(max-width:760px){#t-informes{grid-template-columns:1fr!important}}
 </style>
 <noscript><style>.page{display:block!important}.motion [data-reveal]{opacity:1!important;transform:none!important}#menu,#lang,#theme{display:none!important}</style></noscript>
 <style media="print">header,.proto,.sheet,.next,.jump,#nl,.close,footer .legal{display:none!important}.page{display:none}.page.on{display:block}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff;color:#000}a{color:#000;text-decoration:underline}</style>
@@ -2009,7 +2020,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
  <div class="w intro">
   <div class="intro-card" id="intro">
    <h1 class="intro-h1"><span class="es">Dona para Las Madres Buscadoras</span><span class="en">Give to Las Madres Buscadoras</span></h1>
-   <p class="intro-sub"><span class="es">Buscan a sus hijos desaparecidos con sus propias manos. Tu donativo irá a colectivos verificados, y publicaremos cada entrega.</span><span class="en">They search for their disappeared children with their own hands. Your gift will go to verified collectives, and we will publish every payment.</span></p>
+   <p class="intro-sub"><span class="es">Tu donativo llega a los colectivos que buscan a sus desaparecidos en México.</span><span class="en">Your gift goes to the collectives searching for their missing in Mexico.</span></p>
    <div class="intro-cta"><a class="btn p intro-go" href="/dona"><span class="es">Donar</span><span class="en">Donate</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn g intro-more" href="/mision"><span class="es">Conocer Brújula</span><span class="en">About Brújula</span></a></div>
    
   </div>
@@ -2036,7 +2047,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   <div class="rep-card">
    <div class="rep-body">
     <h2 id="rep-h"><span class="es">¿Falta alguien de tu familia? Repórtalo ahora.</span><span class="en">Is someone in your family missing? Report it now.</span></h2>
-    <p><span class="es">No tienes que esperar 72 horas. Comunícate de inmediato con la Comisión Nacional de Búsqueda del Gobierno de México.</span><span class="en">You do not have to wait 72 hours. Contact Mexico's National Search Commission (Comisión Nacional de Búsqueda) right away.</span></p>
+    <p><span class="es">No tienes que esperar 72 horas. Llama o escribe hoy a la Comisión Nacional de Búsqueda.</span><span class="en">You do not have to wait 72 hours. Call or message Mexico's National Search Commission today.</span></p>
     <div class="rep-btns">
      <a class="rep-btn wa" href="https://wa.me/525513099024" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"/></svg><span><small><span class="es">Escribir por WhatsApp</span><span class="en">Message on WhatsApp</span></small><b>+52 55 1309 9024</b></span></a>
      <a class="rep-btn tel" href="tel:+528000287783"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg><span><small><span class="es">Llamar gratis</span><span class="en">Call free</span></small><b>+52 800 028 7783</b></span></a>
@@ -2057,8 +2068,8 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   <div class="sec-h" data-reveal><h2 id="who-h"><span class="es">Quiénes son las madres buscadoras</span><span class="en">Who the madres buscadoras are</span></h2><p><span class="es">Madres, hermanas y esposas que buscan con sus propias manos a sus familiares desaparecidos.</span><span class="en">Mothers, sisters and wives who search with their own hands for their missing relatives.</span></p></div>
   <div class="who-grid">
    <div class="who-text" data-reveal>
-    <p><span class="es">Cuando las autoridades no encuentran a sus hijos, ellas salen a buscarlos. Recorren terrenos con palas y varillas, siguen pistas, presionan a las fiscalías y acompañan a otras familias. Se organizan en colectivos: en México hay cerca de 500.</span><span class="en">When the authorities do not find their children, they go out and search themselves. They walk the land with shovels and metal rods, follow leads, press prosecutors and stand with other families. They organise in collectives: there are about 500 in Mexico.</span></p>
-    <p><span class="es">La mayoría se sostiene con rifas, ventas y el dinero de sus propias integrantes. Por eso existe Brújula: para que el apoyo llegue a ellas de forma segura y comprobable.</span><span class="en">Most fund themselves through raffles, sales and their own members' money. That is why Brújula exists: so support reaches them safely and in a way anyone can check.</span></p>
+    <p><span class="es">Cuando las autoridades no encuentran a sus hijos, ellas salen a buscarlos con palas y varillas. Hay cerca de 500 colectivos en México, y casi todos viven de rifas y ventas.</span><span class="en">When the authorities do not find their children, they go out and search with shovels and rods. Mexico has about 500 collectives, and almost all of them live on raffles and sales.</span></p>
+    <p><span class="cut es">La mayoría se sostiene con rifas, ventas y el dinero de sus propias integrantes. Por eso existe Brújula: para que el apoyo llegue a ellas de forma segura y comprobable.</span><span class="en">Most fund themselves through raffles, sales and their own members' money. That is why Brújula exists: so support reaches them safely and in a way anyone can check.</span></p>
     <p class="src"><span class="es">Fuentes:</span><span class="en">Sources:</span> <a href="https://es-us.noticias.yahoo.com/vida-encontrar-hijos-desparecidos-madres-155535737.html" target="_blank" rel="noopener"><span class="es">CNN en Español citando a Centro Prodh, jun 2026</span><span class="en">CNN en Español citing Centro Prodh, Jun 2026</span></a></p>
    </div>
    <ul class="who-facts" data-reveal>
@@ -2069,7 +2080,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   </div>
   <div class="who-warn" data-reveal>
    <svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg>
-   <p><span class="es"><b>Cuidado con colectas falsas.</b> Hay personas que piden dinero haciéndose pasar por colectivos. Dona solo por los canales oficiales de cada colectivo. Brújula es independiente: no representa a ningún colectivo. Solo nombramos a un colectivo con su permiso por escrito.</span><span class="en"><b>Watch out for fake fundraisers.</b> Some people ask for money pretending to be a collective. Give only through each collective's official channels. Brújula is independent: it does not represent any collective. We only name a collective with its written permission.</span> <a class="src" href="https://www.elimparcial.com/son/hermosillo/2026/05/30/alertan-madres-buscadoras-sobre-colectas-fraudulentas-asi-puedes-ayudar-oficialmente/" target="_blank" rel="noopener">El Imparcial, <span class="es">may 2026</span><span class="en">May 2026</span></a></p>
+   <p><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span><b><span class="es">Cuidado con colectas falsas.</span><span class="en">Beware of fake fundraisers.</span></b> <span class="es">Brújula no representa a ningún colectivo. Dona solo por canales oficiales.</span><span class="en">Brújula does not represent any collective. Only give through official channels.</span></span></p>
   </div>
  </div></section>
  <div class="sec duo-sec"><div class="w duo">
@@ -2083,7 +2094,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 
  <div class="sec band"><div class="w">
   <div class="eyebrow" data-reveal><span class="es">Por qué importa</span><span class="en">Why it matters</span></div>
-  <h2 data-reveal style="--d:1;max-width:16ch"><span class="es">Una crisis que el Estado no ha resuelto</span><span class="en">A crisis the state has not solved</span></h2>
+  <h2 data-reveal style="--d:1;max-width:16ch"><span class="es">La crisis, en cifras</span><span class="en">The crisis in numbers</span></h2>
   <div class="stats" id="stats" data-reveal style="--d:2"></div>
   <button type="button" class="btn g morestats" id="morestats" aria-expanded="false" aria-controls="stats"><span class="es">Ver más cifras</span><span class="en">See more figures</span></button>
   <p style="margin-top:14px" data-reveal><a class="more" href="/mision"><span class="es">Dónde falla la identificación</span><span class="en">Where identification fails</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -2096,7 +2107,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 
  <div class="sec close"><div class="w">
   <div class="date" aria-hidden="true"><span class="es">19.12</span><span class="en">12.19</span></div>
-  <h2 data-reveal><span class="es">Cada 19 de diciembre, el mundo reconoce a las buscadoras</span><span class="en">Every 19 December, the world recognizes the searchers</span></h2>
+  <h2 data-reveal><span class="es">19 de diciembre: Día de las Mujeres Buscadoras</span><span class="en">19 December: Day of the Women Searchers</span></h2>
   <p class="sub" data-reveal style="--d:1"><span class="es">La Asamblea General de la ONU lo proclamó Día Internacional en Reconocimiento a las Mujeres Buscadoras de Personas Desaparecidas (resolución A/RES/80/301, 2026). Déjanos tu correo y te contamos cómo se usan los donativos.</span><span class="en">The UN General Assembly proclaimed it the International Day of Recognition for Women Searchers of Missing Persons (resolution A/RES/80/301, 2026). Leave your email and we'll tell you how gifts are used.</span></p>
   <form id="nl" data-reveal style="--d:2;max-width:520px;margin:30px 0 0;display:flex;gap:10px;flex-wrap:wrap"><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="nl-e" class="sr"><span class="es">Correo</span><span class="en">Email</span></label><input id="nl-e" type="email" required autocomplete="email" placeholder="email@ejemplo.com" style="flex:1 1 230px;border-radius:999px"><button class="btn p" type="submit"><span class="es">Avísame</span><span class="en">Notify me</span></button>
    <div class="msg" id="nl-ok" role="status" aria-live="polite" style="flex-basis:100%;text-align:left"><b><span class="es">Se abrió tu correo.</span><span class="en">Your email app opened.</span></b> <span class="es">Revisa el mensaje y pulsa enviar. Si no se abrió, escríbenos a <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span><span class="en">Check the message and press send. If it didn't open, write to <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span></div></form>
@@ -2109,21 +2120,21 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 <section class="page" id="p-mision">
  <div class="w hero">
   <div class="eyebrow" data-reveal><span class="es">Nuestra misión</span><span class="en">Our mission</span></div>
-  <h1 data-reveal style="--d:1"><span class="es">Un puente, no un protagonista</span><span class="en">A bridge, not a protagonist</span></h1>
-  <p class="sub" data-reveal style="--d:2"><span class="es">Existimos para que el apoyo llegue, de forma segura y transparente, a los colectivos de familias que buscan a sus desaparecidos en México.</span><span class="en">We exist so that support reaches the collectives of families searching for their disappeared in Mexico, safely and transparently.</span></p>
+  <h1 data-reveal style="--d:1"><span class="es">Quiénes somos</span><span class="en">Who we are</span></h1>
+  <p class="sub" data-reveal style="--d:2"><span class="es">Somos dos estudiantes. Juntamos donativos para los colectivos de madres buscadoras y publicamos a dónde va cada peso.</span><span class="en">We are two students. We raise money for the collectives of searching mothers and publish where every peso goes.</span></p>
   <nav class="jump" aria-label="En esta página / On this page" data-reveal style="--d:3"><button type="button" data-to="m-por-que"><span class="es">Por qué existimos</span><span class="en">Why we exist</span></button><button type="button" data-to="s-familias"><span class="es">La situación</span><span class="en">The situation</span></button><button type="button" data-to="m-enfoque"><span class="es">Nuestro enfoque</span><span class="en">Our approach</span></button><button type="button" data-to="m-colectivos"><span class="es">Cómo apoyamos</span><span class="en">How we support</span></button></nav>
  </div>
  <div class="w stack" style="padding-bottom:clamp(64px,8vw,112px)">
   <div class="sec-h" data-reveal style="margin-top:0" id="m-por-que" tabindex="-1"><div class="eyebrow"><span class="es">Origen</span><span class="en">Origin</span></div><h2><span class="es">Por qué existimos</span><span class="en">Why we exist</span></h2></div>
-  <blockquote class="pq" data-reveal><span class="es">Queremos ser un puente: sencillo para quien dona, seguro y útil para quien busca.</span><span class="en">We want to be a bridge: simple for donors, safe and useful for the people searching.</span></blockquote>
+  <blockquote class="cut pq" data-reveal><span class="es">Queremos ser un puente: sencillo para quien dona, seguro y útil para quien busca.</span><span class="en">We want to be a bridge: simple for donors, safe and useful for the people searching.</span></blockquote>
   <div class="card" data-reveal><div class="cols">
    <div><h3><span class="es">Por qué empezamos</span><span class="en">Why we started</span></h3>
-    <p><span class="es">Aprendimos que el dinero que llega a los colectivos suele depender de rifas y de cuentas personales, y que a muchos donantes en el extranjero les falta una forma confiable de ayudar.</span><span class="en">We learned that money reaching the collectives usually depends on raffles and personal bank accounts, and that many donors abroad lack a trustworthy way to help.</span></p></div>
+    <p><span class="es">Los colectivos viven de rifas y ventas. Mucha gente fuera de México quiere ayudar y no sabe cómo hacerlo con confianza.</span><span class="en">The collectives live on raffles and sales. Many people outside Mexico want to help and don't know how to do it safely.</span></p></div>
    <div><h3><span class="es">Quién está detrás</span><span class="en">Who is behind it</span></h3>
-    <p><span class="es">Dos cofundadores estudiantes. Publicaremos nombres y fotos solo después de una revisión de seguridad, porque este trabajo puede exponer a nuestras familias.</span><span class="en">Two student co-founders. We will publish names and photos only after a security review, because this work can expose our families.</span></p>
-    <p><span class="es">Ahora buscamos un abogado en México, mentores adultos responsables y un consejo asesor: abogado, contador y especialista en derechos humanos.</span><span class="en">We are now finding a lawyer in Mexico, accountable adult mentors and an advisory board: a lawyer, an accountant and a human-rights specialist.</span></p></div>
+    <p><span class="es">Dos estudiantes. No publicamos nuestros nombres por seguridad.</span><span class="en">Two students. We don't publish our names, for safety.</span></p>
+    <p><span class="cut es">Ahora buscamos un abogado en México, mentores adultos responsables y un consejo asesor: abogado, contador y especialista en derechos humanos.</span><span class="en">We are now finding a lawyer in Mexico, accountable adult mentors and an advisory board: a lawyer, an accountant and a human-rights specialist.</span></p></div>
   </div></div>
-  <div class="sec-h" data-reveal><div class="eyebrow"><span class="es">Lo que buscamos lograr</span><span class="en">What we aim to achieve</span></div><h2><span class="es">Tres metas para los próximos años</span><span class="en">Three goals for the coming years</span></h2></div>
+  <div class="cut cut-next sec-h" data-reveal><div class="eyebrow"><span class="es">Lo que buscamos lograr</span><span class="en">What we aim to achieve</span></div><h2><span class="es">Tres metas para los próximos años</span><span class="en">Three goals for the coming years</span></h2></div>
   <div class="card" data-reveal><ol class="nums"><li><span><span class="es"><b>Financiar lo que los colectivos piden:</b> transporte, insumos, protección y apoyo profesional, según sus propios planes.</span><span class="en"><b>Fund what collectives ask for:</b> transport, supplies, protection and professional support, following their own plans.</span></span></li><li><span><span class="es"><b>Dar a donantes del extranjero una vía confiable,</b> con comprobante de cada entrega.</span><span class="en"><b>Give donors abroad a trustworthy route,</b> with proof of every payment.</span></span></li><li><span><span class="es"><b>Rendir cuentas en público:</b> cada entrega con su comprobante, cada trimestre.</span><span class="en"><b>Account for everything in public:</b> every grant with its receipt, every quarter.</span></span></li></ol></div>
   <div class="sec-h" data-reveal id="s-familias" tabindex="-1"><div class="eyebrow"><span class="es">Las familias</span><span class="en">The families</span></div><h2><span class="es">Quiénes buscan, y a qué riesgo</span><span class="en">Who searches, and at what risk</span></h2></div>
   <div class="card" data-reveal><div class="cols">
@@ -2155,7 +2166,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
     </div>
    <div><div class="card-h"><span class="tile t"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3><span class="es">Cómo verificamos</span><span class="en">How we verify</span></h3></div><ol class="nums" id="verify"></ol></div>
   </div></div>
-  <div class="sec-h" data-reveal><div class="eyebrow"><span class="es">Paso a paso</span><span class="en">Step by step</span></div><h2><span class="es">Cómo funciona para cada quien</span><span class="en">How it works for each side</span></h2></div>
+  <div class="cut cut-next sec-h" data-reveal><div class="eyebrow"><span class="es">Paso a paso</span><span class="en">Step by step</span></div><h2><span class="es">Cómo funciona para cada quien</span><span class="en">How it works for each side</span></h2></div>
   <div class="card" data-reveal><div class="cols"><div><h3 style="margin-bottom:20px"><span class="es">Si eres de un colectivo</span><span class="en">If you are part of a collective</span></h3><ol class="nums"><li><span><span class="es">Nos escribes por un canal en el que confíes.</span><span class="en">You write to us through a channel you trust.</span></span></li><li><span><span class="es">Platicamos sin pedir datos de casos ni ubicaciones.</span><span class="en">We talk without asking for case details or locations.</span></span></li><li><span><span class="es">Ustedes definen el plan, el monto y qué se publica.</span><span class="en">You set the plan, the amount and what gets published.</span></span></li><li><span><span class="es">Firmamos un acuerdo con ustedes y lo revisamos juntos cada trimestre.</span><span class="en">We sign an agreement with you and review it together every quarter.</span></span></li></ol></div><div><h3 style="margin-bottom:20px"><span class="es">Si quieres donar</span><span class="en">If you want to give</span></h3><ol class="nums"><li><span><span class="es">Eliges una línea de apoyo, o el fondo general.</span><span class="en">You choose a funding line, or the general fund.</span></span></li><li><span><span class="es">Pagas con Stripe y te llega un recibo de pago por correo.</span><span class="en">You pay with Stripe and get a payment receipt by email.</span></span></li><li><span><span class="es">Entregamos los fondos a colectivos verificados.</span><span class="en">We grant the funds to verified collectives.</span></span></li><li><span><span class="es">Cada trimestre publicamos las entregas y sus comprobantes.</span><span class="en">Every quarter we publish the grants and their receipts.</span></span></li></ol></div></div></div>
   <nav class="next" aria-label="Siguiente"><a href="/transparencia"><small><span class="es">Siguiente</span><span class="en">Next</span></small><b><span class="es">Impacto y transparencia</span><span class="en">Impact and transparency</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a><a href="/dona" class="dk"><small><span class="es">Súmate</span><span class="en">Join in</span></small><b><span class="es">Participa</span><span class="en">Get involved</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></nav>
  </div>
@@ -2169,7 +2180,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
  <div class="w tx">
   <header class="tx-hero">
    <div class="eyebrow" data-reveal><span class="es">Impacto y transparencia</span><span class="en">Impact and transparency</span></div>
-   <h1 data-reveal style="--d:1"><span class="es">Cada peso, a la vista</span><span class="en">Every dollar, in plain sight</span></h1>
+   <h1 data-reveal style="--d:1"><span class="es">A dónde va el dinero</span><span class="en">Where the money goes</span></h1>
    <p class="sub" data-reveal style="--d:2"><span class="es">Lo que recibimos, a dónde va y cómo lo comprobamos. Todo con comprobante.</span><span class="en">What we receive, where it goes and how we prove it. Everything with a receipt.</span></p>
    <ul class="tx-prom mo-g" aria-label="Compromisos">
     <li><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span class="es">Cada entrega publicada</span><span class="en">Every payment published</span></li>
@@ -2287,7 +2298,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
  <div class="w hp">
   <header class="hp-hero">
    <div class="eyebrow" data-reveal><span class="es">Cómo ayudar</span><span class="en">How to help</span></div>
-   <h1 data-reveal style="--d:1"><span class="es">Tu ayuda, sin rodeos</span><span class="en">Your help, plainly</span></h1>
+   <h1 data-reveal style="--d:1"><span class="es">Cómo ayudar</span><span class="en">How to help</span></h1>
    <p class="sub" data-reveal style="--d:2"><span class="es">Elige cómo quieres ayudar. Pagas de forma segura con Stripe y tu ayuda llega a colectivos verificados.</span><span class="en">Choose how you want to help. You pay securely with Stripe and your help reaches verified collectives.</span></p>
   </header>
   <nav class="hp-ways mo-g" aria-label="Formas de ayudar / Ways to help">
@@ -2492,9 +2503,9 @@ $('menu').addEventListener('click',()=>{const o=$('hd').classList.toggle('open')
 
 /* ---------- donation path (signature component) ---------- */
 const path=[['heart','Donas','You give','Una vez o cada mes.','Once or monthly.','Recibido','Received'],
- ['bank','Stripe','Stripe','Procesa el pago de forma segura y te envía un recibo.','Processes the payment securely and emails you a receipt.','Registrado','Recorded'],
- ['users','Colectivo verificado','Verified collective','Se entrega a su cuenta institucional, a su organización aliada o a sus proveedores, para un plan que ellos definieron.','Paid to its institutional account, its partner organization or its suppliers, for a plan it defined.','Entregado','Granted'],
- ['receipt','Comprobante público','Public receipt','Publicamos el comprobante que el colectivo apruebe, cada trimestre.','We publish the receipt the collective approves, every quarter.','Publicado','Published']];
+ ['bank','Stripe','Stripe','Cobra el pago y te manda el recibo.','Takes the payment and emails your receipt.','Registrado','Recorded'],
+ ['users','Colectivo verificado','Verified collective','Recibe el dinero para lo que ellos decidan.','Gets the money for what they decide.','Entregado','Granted'],
+ ['receipt','Comprobante público','Public receipt','Lo publicamos aquí.','We publish it here.','Publicado','Published']];
 const pathHTML=`<ol>${path.map(([icn,a,b,c,d,s1,s2],i)=>`<li class="on" style="--i:${i}"><span class="tile">${ic(icn)}</span><div><h3 class="hh">${T(a,b)}</h3><p>${T(c,d)}</p><span class="chip" style="--i:${i}"><i></i>${T(s1,s2)}</span></div></li>`).join('')}</ol>
 <div class="foot"><span>${T('Recorrido de ejemplo.','Example path.')}</span><a href="/transparencia">${T('Ver el reparto propuesto','See the proposed split')} →</a></div>`;
 const rcRows=[['Donativo','Gift','US$25 · mensual','US$25 · monthly','Se recibiría','Would be received'],['Stripe','Stripe','Procesa el donativo','Processes the gift','Envía recibo','Sends receipt'],['Colectivo verificado','Verified collective','Nombre protegido · plan: transporte','Name protected · plan: transport','Recibiría fondos','Would receive funds'],['Comprobante','Receipt','Registro público','Public ledger','Se publicaría','Would be published']];
