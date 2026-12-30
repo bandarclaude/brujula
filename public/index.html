@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%238c1d40'/%3E%3Cpath d='M13 3.5l2.6 9.5L13 22.5 10.4 13z' fill='%23fff'/%3E%3C/svg%3E">
 <script>/* The home page has its own stylesheet (#css-home); the other pages use #css-site. bjCss turns the right one on. */
 window.bjCss=p=>{const h=p==='inicio',a=document.getElementById('css-site'),b=document.getElementById('css-home');if(a)a.media=h?'not all':'all';if(b)b.media=h?'all':'not all'};
-(()=>{const h=/^\/(mision|transparencia|dona)\/?$/.test(location.pathname)?0:1;(h?['source-serif-4-latin-opsz-normal','libre-franklin-latin-wght-normal']:['atkinson-hyperlegible-next-latin-wght-normal','bricolage-grotesque-latin-opsz-normal']).forEach(f=>{const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/fonts/'+f+'.woff2';document.head.append(l)});window.__home=h})()</script>
+(()=>{const h=/^\/(mision|transparencia|dona)\/?$/.test(location.pathname)?0:1;(h?['outfit-latin','libre-franklin-latin-wght-normal']:['atkinson-hyperlegible-next-latin-wght-normal','bricolage-grotesque-latin-opsz-normal']).forEach(f=>{const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/fonts/'+f+'.woff2';document.head.append(l)});window.__home=h})()</script>
 <style id="css-site" media="not all">.hd-rep,.credits{display:none}
 @font-face{font-family:'BJ Digits';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0030-0039}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -1979,23 +1979,24 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 @media(max-width:760px){#t-informes{grid-template-columns:1fr!important}}
 </style>
 <style id="css-home">/* Home page stylesheet. Self-contained: the other pages still use #css-site, and only one of the two is on at a time (see bjCss). */
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
 @font-face{font-family:'Libre Franklin';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/libre-franklin-latin-wght-normal.woff2) format('woff2')}
 :root{color-scheme:light;
  --bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#595959,#a8a8a8);
- --line:light-dark(#c9c9c9,#3d3d3d);--grey:light-dark(#f1f1f1,#1f1f1f);--black:light-dark(#141414,#000);
+ --line:light-dark(#c9c9c9,#3d3d3d);--grey:light-dark(#f1f1f1,#1f1f1f);--black:light-dark(#141414,#262626);
  --burg:#7d1838;--burg-hover:#5f102a;--burg-text:light-dark(#7d1838,#e68aa6);--bar-2:light-dark(#141414,#f1f1f1);--bar-3:light-dark(#8c8c8c,#7a7a7a);
- --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Libre Franklin','Helvetica Neue',Arial,sans-serif;
+ --head:'Outfit','Libre Franklin',Arial,sans-serif;--sans:'Libre Franklin','Helvetica Neue',Arial,sans-serif;
  --t-title:44px;--t-h2:32px;--t-lead:20px;--t-body:18px;--t-small:15px;
- --gap:72px;--gutter:20px}
+ --wa:#0d7a43;--inset:8px;--round:28px;
+ --gap:72px;--gutter:24px}
 :root[data-theme=dark]{color-scheme:dark}
-@media(min-width:1000px){:root{--t-title:88px;--t-h2:44px;--t-lead:24px;--gap:128px;--gutter:40px}}
+@media(min-width:1000px){:root{--t-title:88px;--t-h2:44px;--t-lead:24px;--gap:128px;--gutter:40px;--inset:16px;--round:44px}}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:120px}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:68px}
 @media(min-width:1000px){html{scroll-padding-top:72px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-body)/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -2011,6 +2012,10 @@ html[data-l=es] .en,html[data-l=en] .es{display:none!important}
 .page{display:none}.page.on{display:block}
 .readbar{display:none}
 
+/* coloured sections are rounded panels, inset from the window edge */
+.n-panel{margin-inline:var(--inset);border-radius:var(--round);overflow:hidden}
+.n-panel .n-w{width:min(1200px,100% - 2*(var(--gutter) - var(--inset)))}
+
 /* grid: 12 columns inside one 1200px container */
 .n-w{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto}
 .n-sec{padding-block:var(--gap)}
@@ -2021,45 +2026,45 @@ html[data-l=es] .en,html[data-l=en] .es{display:none!important}
 .n-lead{font-size:var(--t-lead);line-height:1.45;font-weight:400;max-width:32em}
 .n-h2+.n-lead{margin-top:16px}
 .n-p{max-width:33em}.n-p+.n-p{margin-top:16px}
-.n-small,.src{font-size:var(--t-small);line-height:1.5;color:var(--mute);max-width:38em}
-.n-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:0;border-radius:0;background:var(--burg);color:#fff;font:600 var(--t-body)/1 var(--sans);text-decoration:none;cursor:pointer}
+.n-small,.src{font-size:var(--t-small);line-height:1.5;color:var(--mute);max-width:31em}
+.n-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:0;border-radius:99px;background:var(--burg);color:#fff;font:600 var(--t-body)/1 var(--head);text-decoration:none;cursor:pointer}
 .n-btn:hover{background:var(--burg-hover)}
 .n-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:500 var(--t-body)/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .n-rows>li{border-top:1px solid var(--line);padding-block:24px}.n-rows>li:last-child{border-bottom:1px solid var(--line)}
 
 /* header */
-#hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:10px}
-.logo{display:flex;align-items:center;gap:8px;font:700 24px/1 var(--serif);text-decoration:none;min-height:44px}
+#hd{position:sticky;top:0;z-index:50;background:var(--bg)}
+.bar{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font:600 24px/1 var(--head);text-decoration:none;min-height:44px}
 .logo svg{width:24px;height:24px}.logo circle{fill:var(--burg)}
 .menus{display:none}
-.right{display:flex;align-items:center;gap:16px;margin-left:auto}
-.ghost{background:none;border:0;padding:0;min-width:44px;min-height:44px;font-size:var(--t-small);cursor:pointer}
-.ghost:hover{text-decoration:underline}
+.right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ghost{background:var(--grey);border:0;border-radius:99px;padding:0;min-width:44px;min-height:44px;font-size:var(--t-small);cursor:pointer}
+.ghost:hover{background:var(--line)}
 #theme,.mmw{display:none}
-#menu .ic{display:none}
-#hd .btn.p.sm{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--burg);color:#fff;font-weight:600;font-size:var(--t-small);text-decoration:none}
+#menu{padding-inline:16px}#menu .ic{display:none}
+#hd .btn.p.sm{border-radius:99px;font-family:var(--head);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--burg);color:#fff;font-weight:600;font-size:var(--t-small);text-decoration:none}
 #hd .btn.p.sm:hover{background:var(--burg-hover)}
-.hd-rep{font-size:var(--t-small);font-weight:600;color:var(--burg-text);display:flex;align-items:center;min-height:44px;order:3;flex:0 0 100%;border-top:1px solid var(--line)}
+.hd-rep{display:none;font-size:var(--t-small);font-weight:600;color:var(--burg-text)}
 .sheet{display:none}
 #hd.open .sheet{display:block;border-top:1px solid var(--line);padding:0 var(--gutter) 24px;max-height:calc(100dvh - 110px);overflow:auto}
-.sheet a:not(.btn){display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font:700 20px/1.2 var(--serif);text-decoration:none}
+.sheet a:not(.btn){display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font:600 20px/1.2 var(--head);text-decoration:none}
 .sheet a[aria-current=page]{color:var(--burg-text)}
 .sheet .ic{display:none}
-.sheet .btn{display:flex;align-items:center;min-height:52px;border:0;border-radius:0;font-weight:600;text-decoration:none;cursor:pointer}
+.sheet .btn{display:flex;align-items:center;min-height:52px;border:0;border-radius:99px;font-weight:600;text-decoration:none;cursor:pointer}
 .sheet .btn.p{background:var(--burg);color:#fff}.sheet .btn.g{background:none;border:1px solid var(--ink);justify-content:center}
 :root[data-theme=dark] .tl-d,:root[data-theme=light] .tl-l{display:none}
 @media(min-width:1100px){
- .bar{flex-wrap:nowrap;height:72px;column-gap:28px;padding-top:0}
- .menus{display:flex;gap:28px;margin-left:12px}
- .menus a{display:flex;align-items:center;min-height:44px;font-size:var(--t-small);text-decoration:none;white-space:nowrap}
- .menus a:hover,.menus a[aria-current=page]{text-decoration:underline;text-underline-offset:8px}
- .hd-rep{order:0;flex:0 0 auto;border:0;margin-left:auto;white-space:nowrap}
+ .bar{height:84px;column-gap:20px}
+ .menus{display:flex;margin-inline:auto;padding:5px;border-radius:99px;background:var(--grey)}
+ .menus a{display:flex;align-items:center;min-height:42px;padding-inline:16px;border-radius:99px;font:500 var(--t-small)/1 var(--head);text-decoration:none;white-space:nowrap}
+ .menus a:hover{color:var(--burg-text)}.menus a[aria-current=page]{background:light-dark(#fff,#3a3a3a);color:var(--ink)}
+ .hd-rep{display:flex;align-items:center;min-height:44px;white-space:nowrap}
  .right{margin-left:0;gap:8px}#menu{display:none}.mmw{display:block;position:relative}
  #hd.open .sheet{display:none}}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;vertical-align:middle}
 #mm-b .ic circle{fill:currentColor}
-.mm{position:absolute;right:0;top:calc(100% + 14px);width:300px;max-height:calc(100dvh - 100px);overflow:auto;background:var(--bg);border:1px solid var(--ink)}
+.mm{position:absolute;right:0;top:calc(100% + 14px);width:300px;max-height:calc(100dvh - 100px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding-block:6px}
 .mm-pages,.mm-i>.ic{display:none}
 .mm-g+.mm-g{border-top:1px solid var(--line)}
 .mm-h{font-size:var(--t-small);color:var(--mute);padding:12px 16px 0}
@@ -2068,26 +2073,37 @@ html[data-l=es] .en,html[data-l=en] .es{display:none!important}
 .mm-i .ck{visibility:hidden}.mm-i[aria-pressed=true] .ck{visibility:visible}
 
 /* 1 hero */
-.n-hero{padding-block:48px 40px}
-.n-h1{font-size:var(--t-title);line-height:1;letter-spacing:-.022em;text-wrap:wrap}
+.n-hero{position:relative;background:var(--burg);color:#fff;padding-block:56px}
+.n-h1{font-size:var(--t-title);line-height:1;letter-spacing:-.035em;text-wrap:wrap}
+.n-compass{position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;color:#fff;opacity:.13}
+.n-hero .n-w{position:relative}
 .n-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
-.n-photo img{aspect-ratio:4/3;object-fit:cover}
+.n-hero .n-btn,.n-close .n-btn{background:#fff;color:var(--burg)}.n-hero .n-btn:hover,.n-close .n-btn:hover{background:#f3d9e1}
+.n-hero :focus-visible{outline-color:#fff}
+@media(min-width:1000px){.n-hero{padding-block:120px}.n-hero .n-r{align-self:end}.n-compass{right:max(-60px,50% - 720px);bottom:-190px;width:760px;height:760px}}
+.n-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:10px 10px 10px 24px;border-radius:99px;background:var(--grey)}
+.n-strip p{font:400 var(--t-body)/1.25 var(--head)}.n-strip b{font-weight:600}
+.n-strip div{display:flex;gap:8px}
+.n-ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--burg);color:#fff}
+.n-ico.wa{background:var(--wa)}.n-ico .ic{width:26px;height:26px}.n-ico .lg{width:26px;height:26px;fill:currentColor}
+@media(min-width:1000px){.n-strip p{font-size:var(--t-lead)}.n-strip{padding:14px 14px 14px 32px}.n-ico{width:56px;height:56px}}
+@media(max-width:999px){.n-strip b{display:block}}
+.n-photo img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:22% 50%}
+.n-photo figure,.n-photo .n-panel{overflow:hidden}
 .n-photo figcaption{padding-top:12px;font-size:var(--t-small);color:var(--mute)}
-@media(min-width:700px){.n-photo img{aspect-ratio:auto;height:clamp(420px,46vw,860px)}}
-@media(min-width:1000px){.n-hero{padding-block:80px 72px}.n-hero .n-r{align-self:end}}
-.wall img{aspect-ratio:16/10;object-position:22% 50%}
-.n-photo.first{padding-bottom:var(--gap)}
+@media(min-width:700px){.n-photo img{aspect-ratio:auto;height:clamp(420px,44vw,760px)}}
 
 /* 2 crisis */
-.n-crisis{background:var(--burg);color:#fff}
+.n-crisis{background:var(--black);color:#fff;margin-top:var(--gap)}
 .n-crisis :focus-visible{outline-color:#fff}
-.n-crisis .src{color:#f3d9e1}
+.n-crisis .src{color:#bdbdbd}
 #stats{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 24px;margin-top:24px}
-#stats .num{font:700 var(--t-title)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+#stats .num{font:600 var(--t-title)/1 var(--head);letter-spacing:-.02em;white-space:nowrap}
 #stats .lbl{font-size:var(--t-lead);line-height:1.35;margin-top:12px}
 #stats .src{margin-top:8px}
-#stats>div:first-child .num{font-size:clamp(66px,21.6vw,280px);line-height:.95;letter-spacing:-.035em;margin-left:-.07em}
-#stats>div:not(:first-child){border-top:1px solid rgba(255,255,255,.45);padding-top:24px}
+#stats>div:first-child .num{font-size:clamp(62px,21.6vw,280px);line-height:.95;letter-spacing:-.03em;margin-left:-.022em}
+#stats>div:first-child .lbl{margin-top:clamp(12px,2.2vw,32px)}
+#stats>div:not(:first-child){border-top:1px solid rgba(255,255,255,.3);padding-top:24px}
 #stats>div:nth-child(n+4){display:none}#stats.all>div:nth-child(n+4){display:block}
 .n-crisis .n-act{margin-top:40px}
 @media(min-width:1000px){#stats{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:56px}#stats>div{grid-column:8/-1}#stats>div:first-child{grid-column:1/-1}#stats>div:nth-child(2n):not(:first-child){grid-column:1/8}#stats>div:nth-child(6){grid-column:1/8}}
@@ -2095,55 +2111,61 @@ html[data-l=es] .en,html[data-l=en] .es{display:none!important}
 /* 3 who */
 .n-warn{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:33em}
 .n-who .src{margin-top:16px}
-.n-fact b{display:block;font:700 var(--t-title)/1 var(--serif);letter-spacing:-.02em}
+.n-fact b{display:block;font:600 var(--t-title)/1 var(--head);letter-spacing:-.02em}
 .n-fact p{margin-top:12px}.n-fact .src{display:inline-block;margin-top:8px}
 
 /* 5 funds */
 .n-fund{margin-top:40px}
-.n-fund .n-grid{gap:8px 24px}
+.n-fund .n-grid{gap:8px 24px;align-items:center}
+.n-fund h3{display:flex;align-items:center;gap:16px}.n-fund .n-ico{background:var(--grey);color:var(--burg-text)}
+.n-fund a{text-decoration:none}.n-fund li:hover a{text-decoration:underline}
+@media(max-width:999px){.n-fund p{padding-left:64px}}
 
 /* 6 gift */
 .n-gift{background:var(--grey)}
-.n-bar{display:flex;height:56px;margin-top:40px}
+.n-bar{display:flex;gap:4px;height:56px;margin-top:40px}
+.n-bar i{border-radius:8px}.n-bar i:first-child{border-radius:99px 8px 8px 99px}.n-bar i:last-child{border-radius:8px 99px 99px 8px}
 .n-bar i,.n-split li::before{background:var(--c)}
 .n-bar i{flex:var(--v) 1 0}
 .k1{--c:var(--burg);--v:75}.k2{--c:var(--bar-2);--v:15}.k3{--c:var(--bar-3);--v:10}
 :root[data-theme=dark] .k1{--c:#a8325a}
 .n-split li{display:grid;grid-template-columns:16px 72px minmax(0,1fr);gap:12px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
-.n-split li::before{content:"";width:16px;height:16px}
-.n-split b{font:700 32px/1 var(--serif)}
+.n-split li::before{content:"";width:16px;height:16px;border-radius:50%}
+.n-split b{font:600 32px/1 var(--head)}
 .n-steps{counter-reset:s;margin-top:48px}
-.n-steps li{counter-increment:s;border-top:1px solid var(--ink);padding-block:20px 24px;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px}
-.n-steps li::before{content:counter(s);font:700 var(--t-h2)/1 var(--serif);color:var(--burg-text);grid-row:1/3}
+.n-steps li{counter-increment:s;border-top:1px solid var(--line);padding-block:20px 24px;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px}
+.n-steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--burg);color:#fff;font:600 var(--t-lead)/1 var(--head);grid-row:1/3}
 .n-steps p{margin-top:6px}
-.n-proof{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 40px}
+.n-proof{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 40px}
 .n-proof p{font-weight:600}
 .n-figs{margin-top:40px}.n-figs:not(.has-money){display:none}
-.n-figs .stats{display:flex;flex-wrap:wrap;gap:16px 48px;margin-block:8px}.n-figs .num{font:700 var(--t-h2)/1.1 var(--serif)}
+.n-figs .stats{display:flex;flex-wrap:wrap;gap:16px 48px;margin-block:8px}.n-figs .num{font:600 var(--t-h2)/1.1 var(--head)}
 @media(min-width:1000px){
  .n-split{display:flex}
  .n-split li{flex:var(--v) 1 0;min-width:0;display:block;border:0;padding:16px 0 0;font-size:var(--t-small);line-height:1.4}
  .n-split li::before{display:none}.n-split b{display:block;font-size:var(--t-h2);margin-bottom:8px}
  .n-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:80px}
- .n-steps li{display:block;padding-block:24px 40px}.n-steps li::before{display:block;margin-bottom:24px}}
+ .n-steps li{display:block;padding-block:24px 40px}.n-steps li::before{margin-bottom:24px}}
 
 /* 7 report */
 .n-report .n-l>*+*{margin-top:16px}
-.n-tel a{display:block;text-decoration:none;color:var(--burg-text)}
-.n-tel small{display:block;font-size:var(--t-body);color:var(--ink)}
-.n-tel b{display:block;margin-top:4px;font:700 34px/1.15 var(--serif);white-space:nowrap}
-.n-tel a:hover b{text-decoration:underline;text-decoration-thickness:2px}
-@media(min-width:1000px){.n-tel b{font-size:44px}}
+.n-tel{display:grid;gap:12px}
+.n-tel a{display:flex;align-items:center;gap:16px;padding:16px 20px 16px 16px;border-radius:28px;background:var(--burg);color:#fff;text-decoration:none}
+.n-tel a.wa{background:var(--wa)}.n-tel a:hover{background:var(--burg-hover)}.n-tel a.wa:hover{background:#0a5f34}
+.n-tel .n-ico{background:#fff;color:var(--burg)}.n-tel .wa .n-ico{color:var(--wa)}
+.n-tel small{display:block;font-size:var(--t-small)}
+.n-tel b{display:block;font:600 clamp(21px,6.6vw,26px)/1.2 var(--head);white-space:nowrap}
+@media(min-width:1000px){.n-tel a{padding:20px 28px 20px 20px}.n-tel b{font-size:clamp(26px,2.5vw,36px)}}
 .n-tel+p{margin-top:24px}
 
 /* 8 close, 9 signup */
-.n-close{background:var(--black);color:#fff}
+.n-close{background:var(--burg);color:#fff}
 .n-close .n-h1{max-width:9.5em;text-wrap:balance}.n-close .n-btn{margin-top:40px}
 .n-close :focus-visible{outline-color:#fff}
 .n-news .n-h2{font-size:var(--t-lead);line-height:1.25}
 .n-news .n-p{margin-top:12px}
-#nl{display:flex;flex-wrap:wrap;gap:0}
-#nl-e{flex:1 1 200px;min-width:0;height:52px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:400 var(--t-body)/1 var(--sans);-webkit-appearance:none;appearance:none}
+#nl{display:flex;flex-wrap:wrap;gap:8px}
+#nl-e{flex:1 1 180px;min-width:0;height:52px;padding:0 20px;border:1px solid light-dark(#767676,#8c8c8c);border-radius:99px;background:var(--bg);color:var(--ink);font:400 var(--t-body)/1 var(--sans);-webkit-appearance:none;appearance:none}
 #nl-e::placeholder{color:var(--mute);opacity:1}
 #nl .n-btn{flex:0 0 auto;padding-inline:24px}
 .msg{display:none;flex:1 0 100%;padding-top:16px;font-size:var(--t-small)}.msg.on{display:block}.msg.bad b{color:var(--burg-text)}
@@ -2152,7 +2174,7 @@ html[data-l=es] .en,html[data-l=en] .es{display:none!important}
 /* footer */
 footer{border-top:1px solid var(--line);font-size:var(--t-small);line-height:1.5}
 footer .w{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto;padding-block:48px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px 24px}
-footer .top p{margin-top:12px;max-width:38em}
+footer .top p{margin-top:12px;max-width:31em}
 footer .cols4{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 footer .fh{font:600 var(--t-small)/1.4 var(--sans)}
 footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}footer .cols4 a:hover{text-decoration:underline}
@@ -2206,19 +2228,19 @@ footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-deco
 <main id="contenido" tabindex="-1" style="outline:none">
 <!-- ================= HOME ================= -->
 <section class="page" id="p-inicio">
- <div class="n-hero"><div class="n-w n-grid">
+ <div class="n-hero n-panel">
+  <svg class="n-compass" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M13 3.5l2.6 9.5L13 22.5 10.4 13z" fill="currentColor"/><path d="M3.5 13l9.5-2.3 9.5 2.3-9.5 2.3z" fill="currentColor" opacity=".6"/></svg>
+  <div class="n-w n-grid">
   <h1 class="n-h1 n-l"><span class="es">Dona para Las&nbsp;Madres Buscadoras</span><span class="en">Give to Las&nbsp;Madres Buscadoras</span></h1>
   <div class="n-r">
    <p class="n-lead"><span class="es">Tu donativo llega a los colectivos que buscan a sus desaparecidos en México.</span><span class="en">Your gift goes to the collectives searching for their missing in Mexico.</span></p>
    <div class="n-act"><a class="n-btn" href="/dona"><span class="es">Donar</span><span class="en">Donate</span></a><a class="n-link" href="/mision"><span class="es">Conocer Brújula</span><span class="en">About Brújula</span></a></div>
   </div>
  </div></div>
- <figure class="n-photo first">
-  <img src="/img/desierto-1600.jpg" srcset="/img/desierto-900.jpg 900w,/img/desierto-1600.jpg 1600w,/img/desierto-2400.jpg 2400w" sizes="100vw" width="1600" height="960" alt="Desierto de Sonora, en blanco y negro / The Sonoran Desert, in black and white" fetchpriority="high">
-  <figcaption><div class="n-w"><span class="es">Desierto de Sonora, México.</span><span class="en">Sonoran Desert, Mexico.</span></div></figcaption>
- </figure>
+ <div class="n-w n-strip"><p><b><span class="es">¿Falta alguien?</span><span class="en">Someone missing?</span></b> <span class="es">Repórtalo ya</span><span class="en">Report it now</span></p><div><a class="n-ico wa" href="https://wa.me/525513099024" target="_blank" rel="noopener" aria-label="WhatsApp +52 55 1309 9024"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="n-ico" href="tel:+528000287783" aria-label="Llamar / Call +52 800 028 7783"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></a></div></div>
 
- <section class="n-sec n-crisis" aria-labelledby="crisis-h"><div class="n-w">
+
+ <section class="n-sec n-crisis n-panel" aria-labelledby="crisis-h"><div class="n-w">
   <h2 class="n-h2" id="crisis-h"><span class="es">La crisis, en cifras</span><span class="en">The crisis in numbers</span></h2>
   <div id="stats"></div>
   <div class="n-act"><button type="button" class="n-link" id="morestats" aria-expanded="false" aria-controls="stats"><span class="es">Ver más cifras</span><span class="en">See more figures</span></button><a class="n-link" href="/mision"><span class="es">Dónde falla la identificación</span><span class="en">Where identification fails</span></a></div>
@@ -2238,8 +2260,8 @@ footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-deco
   </ul>
  </div></section>
 
- <figure class="n-photo wall">
-  <img src="/img/glorieta-1600.jpg" srcset="/img/glorieta-900.jpg 900w,/img/glorieta-1600.jpg 1600w,/img/glorieta-2400.jpg 2400w" sizes="100vw" width="1600" height="637" alt="Glorieta de las y los Desaparecidos, Ciudad de México / Roundabout of the Disappeared, Mexico City" loading="lazy">
+ <figure class="n-photo">
+  <div class="n-panel"><img src="/img/glorieta-1600.jpg" srcset="/img/glorieta-900.jpg 900w,/img/glorieta-1600.jpg 1600w,/img/glorieta-2400.jpg 2400w" sizes="100vw" width="1600" height="637" alt="Glorieta de las y los Desaparecidos, Ciudad de México / Roundabout of the Disappeared, Mexico City" loading="lazy"></div>
   <figcaption><div class="n-w"><span class="es">Glorieta de las y los Desaparecidos, Ciudad de México.</span><span class="en">Glorieta de las y los Desaparecidos, a memorial in Mexico City.</span></div></figcaption>
  </figure>
 
@@ -2247,13 +2269,13 @@ footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-deco
   <h2 class="n-h2" id="fund-h"><span class="es">Lo que financiaremos</span><span class="en">What we will fund</span></h2>
   <p class="n-lead"><span class="es">Líneas de apoyo que los colectivos han descrito públicamente. Los montos se fijarán con cada colectivo.</span><span class="en">Funding lines collectives have described publicly. Amounts will be set with each collective.</span></p>
   <ul class="n-rows n-fund">
-   <li class="n-grid"><h3 class="n-h3 n-l"><a href="/transparencia"><span class="es">Insumos y transporte</span><span class="en">Supplies and transport</span></a></h3><p class="n-r"><span class="es">Agua, combustible, herramientas y protección para los días de búsqueda.</span><span class="en">Water, fuel, tools and protection for search days.</span></p></li>
-   <li class="n-grid"><h3 class="n-h3 n-l"><a href="/transparencia"><span class="es">Apoyo legal y psicológico</span><span class="en">Legal and psychological support</span></a></h3><p class="n-r"><span class="es">Profesionales que acompañan a las familias en sus carpetas y en su salud.</span><span class="en">Professionals who support families with their case files and their wellbeing.</span></p></li>
-   <li class="n-grid"><h3 class="n-h3 n-l"><a href="/transparencia"><span class="es">Identificación humana</span><span class="en">Human identification</span></a></h3><p class="n-r"><span class="es">Peritos acreditados, siempre dentro del sistema legal.</span><span class="en">Accredited experts, always within the legal system.</span></p></li>
+   <li class="n-grid"><h3 class="n-h3 n-l"><span class="n-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/></svg></span><a href="/transparencia"><span class="es">Insumos y transporte</span><span class="en">Supplies and transport</span></a></h3><p class="n-r"><span class="es">Agua, combustible, herramientas y protección para los días de búsqueda.</span><span class="en">Water, fuel, tools and protection for search days.</span></p></li>
+   <li class="n-grid"><h3 class="n-h3 n-l"><span class="n-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0zM8 21h8"/></svg></span><a href="/transparencia"><span class="es">Apoyo legal y psicológico</span><span class="en">Legal and psychological support</span></a></h3><p class="n-r"><span class="es">Profesionales que acompañan a las familias en sus carpetas y en su salud.</span><span class="en">Professionals who support families with their case files and their wellbeing.</span></p></li>
+   <li class="n-grid"><h3 class="n-h3 n-l"><span class="n-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span><a href="/transparencia"><span class="es">Identificación humana</span><span class="en">Human identification</span></a></h3><p class="n-r"><span class="es">Peritos acreditados, siempre dentro del sistema legal.</span><span class="en">Accredited experts, always within the legal system.</span></p></li>
   </ul>
  </div></section>
 
- <section class="n-sec n-gift" aria-labelledby="gift-h"><div class="n-w">
+ <section class="n-sec n-gift n-panel" aria-labelledby="gift-h"><div class="n-w">
   <h2 class="n-h2" id="gift-h"><span class="es">A dónde va tu donativo</span><span class="en">Where your gift goes</span></h2>
   <p class="n-lead"><span class="es">Reparto propuesto, después de la comisión de Stripe.</span><span class="en">Proposed split, after Stripe's fee.</span> <a href="/transparencia"><span class="es">Ver transparencia</span><span class="en">See transparency</span></a></p>
   <div class="n-bar" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
@@ -2276,15 +2298,15 @@ footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-deco
    <p class="src"><span class="es">Números oficiales de la Comisión Nacional de Búsqueda, publicados por el Gobierno de México y fiscalías estatales. Brújula no es una autoridad y no recibe reportes.</span><span class="en">Official numbers of the National Search Commission, published by the Government of Mexico and state prosecutors. Brújula is not an authority and does not take reports.</span> <a href="https://comisionacionaldebusqueda.segob.gob.mx/" target="_blank" rel="noopener">Comisión Nacional de Búsqueda</a> · <a href="https://www.gob.mx/cms/uploads/attachment/file/656158/PHB_VR-Digital.pdf" target="_blank" rel="noopener"><span class="es">Protocolo Homologado de Búsqueda</span><span class="en">National search protocol</span></a></p>
   </div>
   <div class="n-r">
-   <ul class="n-rows n-tel">
-    <li><a href="https://wa.me/525513099024" target="_blank" rel="noopener"><small><span class="es">Escribir por WhatsApp</span><span class="en">Message on WhatsApp</span></small><b>+52 55 1309 9024</b></a></li>
-    <li><a href="tel:+528000287783"><small><span class="es">Llamar gratis</span><span class="en">Call free</span></small><b>+52 800 028 7783</b></a></li>
+   <ul class="n-tel">
+    <li><a class="wa" href="https://wa.me/525513099024" target="_blank" rel="noopener"><span class="n-ico"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span><small><span class="es">Escribir por WhatsApp</span><span class="en">Message on WhatsApp</span></small><b>+52 55 1309 9024</b></span></a></li>
+    <li><a href="tel:+528000287783"><span class="n-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></span><span><small><span class="es">Llamar gratis</span><span class="en">Call free</span></small><b>+52 800 028 7783</b></span></a></li>
    </ul>
    <p><span class="es">Desde fuera de México, usa el WhatsApp. Si hay peligro inmediato, llama al <a href="tel:911">911</a>.</span><span class="en">From outside Mexico, use WhatsApp. If someone is in immediate danger, call <a href="tel:911">911</a>.</span></p>
   </div>
  </div></section>
 
- <section class="n-sec n-close" aria-labelledby="close-h"><div class="n-w">
+ <section class="n-sec n-close n-panel" aria-labelledby="close-h"><div class="n-w">
   <h2 class="n-h1" id="close-h"><span class="es">Que ninguna familia busque sola</span><span class="en">No family should search alone</span></h2>
   <a class="n-btn" href="/dona"><span class="es">Donar</span><span class="en">Donate</span></a>
  </div></section>
@@ -2590,7 +2612,7 @@ footer .cols4 a{display:inline-flex;align-items:center;min-height:44px;text-deco
   <p><span class="es">Apoyo transparente para las familias que buscan a sus desaparecidos en México. Brújula no recibe ni gestiona casos. ¿Tienes información sobre una persona desaparecida? Repórtala a la <a href="https://comisionacionaldebusqueda.segob.gob.mx/" style="text-decoration:underline">Comisión Nacional de Búsqueda</a>.</span><span class="en">Transparent support for families searching for their disappeared in Mexico. Brújula does not receive or manage cases. Have information about a disappeared person? Report it to Mexico's <a href="https://comisionacionaldebusqueda.segob.gob.mx/" style="text-decoration:underline">National Search Commission</a>.</span></p>
  </div>
  <div class="cols4" id="fcols"></div>
- <div class="credits"><p><span class="es">Fotos:</span><span class="en">Photos:</span> <a href="https://commons.wikimedia.org/wiki/File:Desierto_de_Sonora_-_panoramio_(1).jpg" target="_blank" rel="noopener"><span class="es">Desierto de Sonora</span><span class="en">Sonoran Desert</span></a>, panza.rayada, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 3.0</a><span class="es">, convertida a blanco y negro y recortada.</span><span class="en">, changed to black and white and cropped.</span></p><p><a href="https://commons.wikimedia.org/wiki/File:Glorieta_de_las_y_los_desaparecidos_(CDMX)_05.jpg" target="_blank" rel="noopener">Glorieta de las y los desaparecidos (CDMX)</a>, Luis Alvaz, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a><span class="es">, recortada.</span><span class="en">, cropped.</span></p></div>
+ <div class="credits"><p><span class="es">Foto:</span><span class="en">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Glorieta_de_las_y_los_desaparecidos_(CDMX)_05.jpg" target="_blank" rel="noopener">Glorieta de las y los desaparecidos (CDMX)</a>, Luis Alvaz, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a><span class="es">, recortada.</span><span class="en">, cropped.</span></p></div>
  <div class="legal"><span><span class="es">© 2026 Brújula</span><span class="en">© 2026 Brújula</span></span><span><span class="es">Sitio oficial único: brujula.org.mx · <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a> · Sin cookies de rastreo</span><span class="en">Only official site: brujula.org.mx · <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a> · No tracking cookies</span></span></div>
 </div></footer>
 
