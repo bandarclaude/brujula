@@ -2,6 +2,10 @@
 // Secrets live in Cloudflare (Settings → Variables and secrets), never in this repo:
 //   STRIPE_SECRET_KEY       (secret)  sk_live_... or sk_test_...
 //   STRIPE_PUBLISHABLE_KEY  (text)    pk_live_... or pk_test_...
+//   ADMIN_LOGIN_1, ADMIN_LOGIN_2 (secrets) the /login accounts, see src/admin.js
+import { adminApi, loginPage, publicTestimonies, saveForm } from './admin.js';
+export { AdminStore } from './admin.js';
+
 const API = 'https://api.stripe.com/v1';
 // The publishable key is public by design; it may live here or in the STRIPE_PUBLISHABLE_KEY variable.
 const PUBLISHABLE_KEY = 'pk_live_51UoODF7eWKJCjMc9ibQYFh5EL3DgSPlfotrqGXG8izzbPuFBauc7jBFOmFJvPjhE1zXkVoVRrTeEpCrHMFDupCH400e9On4vkA';
@@ -207,6 +211,10 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname === '/login') return loginPage(request, env);
+    if (url.pathname.startsWith('/api/admin/')) return adminApi(request, env, url, stripe);
+    if (url.pathname === '/api/testimonies' && request.method === 'GET') return publicTestimonies(env);
+    if (url.pathname === '/api/form' && request.method === 'POST') return saveForm(request, env);
     if (url.pathname.startsWith('/api/') && url.pathname !== '/api/manage') {
       const pk = env.STRIPE_PUBLISHABLE_KEY || PUBLISHABLE_KEY;
       const ready = !!(env.STRIPE_SECRET_KEY && pk);
