@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-01",
   // Keep variables set in the Cloudflare dashboard (e.g. STRIPE_PUBLISHABLE_KEY) when Git deploys run.
   "keep_vars": true,
+  // Private storage for the /login panel: form messages, sessions and the sign-in log.
+  "durable_objects": { "bindings": [{ "name": "ADMIN_STORE", "class_name": "AdminStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AdminStore"] }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

@@ -2665,7 +2665,10 @@ const sendForm=async(form,subject,fields,replyto)=>{
  if(!FORM_KEY)return'mailto';
  const hpEl=form&&form.querySelector('.hpot');if((hpEl&&hpEl.checked)||Date.now()-T0<3000)return'ok'; /* bots: pretend success, send nothing */
  const body=Object.assign({access_key:FORM_KEY,subject:'Brújula · '+subject,from_name:'Sitio web brujula.org.mx',botcheck:false},fields);if(replyto)body.replyto=replyto;
- try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return r.ok&&j.success?'ok':'err'}catch(e){return'err'}};
+ /* A copy is saved for the private panel (/login); the visitor sees success if either one arrives. */
+ const saved=fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields)}).then(r=>r.ok,()=>false);
+ const mailed=async()=>{try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return r.ok&&j.success}catch(e){return false}};
+ const sent=await Promise.all([saved,mailed()]);return sent[0]||sent[1]?'ok':'err'};
 window.__sendForm=sendForm;
 const showMsg=(el,kind)=>{el.classList.remove('bad');if(kind==='err')el.classList.add('bad');
  el.innerHTML=kind==='ok'?'<b><span class="es">Mensaje enviado.</span><span class="en">Message sent.</span></b> <span class="es">Gracias, te responderemos pronto.</span><span class="en">Thank you, we will reply soon.</span>'

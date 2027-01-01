@@ -1,0 +1,59 @@
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-weight:200 800;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2')}
+/* Digits come from Bricolage, as on the site: Atkinson's slashed zero looks technical. */
+@font-face{font-family:'BJ Digits';font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+30-39}
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1a1114;--mute:#63595d;--hair:rgba(0,0,0,.1);--pill:#3a1326;--wine:#8c1d40;--good:#14683a;--bad:#b3261e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 'BJ Digits','Atkinson Hyperlegible Next',system-ui,sans-serif}
+h1,h2,.num,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:30px;font-weight:700;margin:0 0 20px}
+h2{font-size:20px;font-weight:650;margin:0}
+p{margin:0}
+a{color:var(--wine)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,40px)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px}
+.logo svg{width:28px;height:28px}
+.top-r{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.btn{font:600 16px 'BJ Digits','Atkinson Hyperlegible Next',system-ui,sans-serif;border:0;border-radius:999px;min-height:48px;padding:0 22px;background:#e9e8eb;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#dedce0}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px}
+.btn.p{background:var(--pill);color:#fff}
+.btn.p:hover{background:#54203a}
+.btn.d{color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:default}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:24px;min-width:0}
+.signin{display:grid;place-items:center;padding:6vh 16px 60px}
+.signin .card{width:min(420px,100%);padding:32px;display:grid}
+label{font-weight:600;margin-bottom:6px}
+input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8d8589;border-radius:12px;min-height:48px;padding:0 14px;width:100%}
+.signin input{margin-bottom:18px}
+.err{color:var(--bad);font-weight:600}
+.err:not(:empty){margin-bottom:16px}
+.panel{max-width:1160px;margin:0 auto;padding:8px clamp(16px,4vw,40px) 80px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button[aria-current]{background:var(--pill);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.num{font-size:28px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+.num.small{font-size:20px}
+.mute{color:var(--mute)}
+.small{font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.head select,.head input{width:auto;min-height:44px}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--hair)}
+.rows>li:first-child{border-top:0}
+.rows>li>*{min-width:0;overflow-wrap:anywhere}
+.rows .r{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:600;background:#eeedf0;color:#4a4145;margin:2px 6px 0 0}
+.tag.good{background:#e2f3e8;color:var(--good)}
+.tag.bad{background:#fbe6e4;color:var(--bad)}
+.tag.new{background:var(--wine);color:#fff}
+.text{white-space:pre-wrap;margin:8px 0;max-width:70ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;grid-column:1/-1}
+.empty{padding:24px 0;color:var(--mute)}
+.more{margin-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.card{padding:18px}.signin .card{padding:24px}.num{font-size:23px}.grid{gap:10px}#who{display:none}.tabs .btn{padding:0 14px}}
