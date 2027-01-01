@@ -1965,8 +1965,8 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
 @media(max-width:520px){.amts{grid-template-columns:1fr 1fr!important}#lines{grid-template-columns:1fr!important}}
 
 /* ===== LESS TEXT 24 Dec: keep one idea per section ===== */
-.cut,.cut-next+.card,.duo-b,#ayudar-otras .hp-h p,.jump,.statement,.sec.who .sec-h p,.duo-b .sec-h p,.close .sub,.fc-l p,.fc-r p,.fc-l .fc-t+*,.inits.hrow a small,.inits.hrow a p,
-#s-familias,#s-familias+.card,#s-sistema,#s-sistema+.card,#s-sistema+.card+.note,#p-mision .note.c,#verify,#verify+*,#m-enfoque p,
+.cut,.cut-next+.card,.duo-b,#ayudar-otras .hp-h p,.jump,.statement,.sec.who .sec-h p,.duo-b .sec-h p,.fc-l p,.fc-r p,.fc-l .fc-t+*,.inits.hrow a small,.inits.hrow a p,
+#s-familias,#s-familias+.card,#s-sistema+.card+.note,#p-mision .note.c,#verify,#verify+*,#m-enfoque p,
 .tx-hero .sub,#lv-note,.live-sub,#rules,#i-needs .tx-h p,#needs small,#needs p,#i-avances .tx-h p,.tx-steps small,#s-registro .tx-h p,#i-colectivos,#t-informes>.tx-card:nth-child(2),
 #testimonios .tx-h p,.ts-empty p,.ts-empty ol,.ts-empty ul,
 .hp-hero .sub,.hp-ways small,#contacto .hp-ct>p:first-child,#sum-t{display:none!important}
@@ -2080,7 +2080,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   </div>
   <div class="who-warn" data-reveal>
    <svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg>
-   <p><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span><b><span class="es">Cuidado con colectas falsas.</span><span class="en">Beware of fake fundraisers.</span></b> <span class="es">Brújula no representa a ningún colectivo. Dona solo por canales oficiales.</span><span class="en">Brújula does not represent any collective. Only give through official channels.</span></span></p>
+   <p><span><b><span class="es">Cuidado con colectas falsas.</span><span class="en">Beware of fake fundraisers.</span></b> <span class="es">Brújula no representa a ningún colectivo. Dona solo por canales oficiales.</span><span class="en">Brújula does not represent any collective. Only give through official channels.</span></span></p>
   </div>
  </div></section>
  <div class="sec duo-sec"><div class="w duo">
@@ -2097,7 +2097,7 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
   <h2 data-reveal style="--d:1;max-width:16ch"><span class="es">La crisis, en cifras</span><span class="en">The crisis in numbers</span></h2>
   <div class="stats" id="stats" data-reveal style="--d:2"></div>
   <button type="button" class="btn g morestats" id="morestats" aria-expanded="false" aria-controls="stats"><span class="es">Ver más cifras</span><span class="en">See more figures</span></button>
-  <p style="margin-top:14px" data-reveal><a class="more" href="/mision"><span class="es">Dónde falla la identificación</span><span class="en">Where identification fails</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  <p style="margin-top:14px" data-reveal><a class="more" href="/mision#s-sistema"><span class="es">Dónde falla la identificación</span><span class="en">Where identification fails</span><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
  </div></div>
 
 
@@ -2106,13 +2106,10 @@ h3{font-weight:600!important;letter-spacing:-.01em!important}
  </div></div>
 
  <div class="sec close"><div class="w">
-  <div class="date" aria-hidden="true"><span class="es">19.12</span><span class="en">12.19</span></div>
-  <h2 data-reveal><span class="es">19 de diciembre: Día de las Mujeres Buscadoras</span><span class="en">19 December: Day of the Women Searchers</span></h2>
-  <p class="sub" data-reveal style="--d:1"><span class="es">La Asamblea General de la ONU lo proclamó Día Internacional en Reconocimiento a las Mujeres Buscadoras de Personas Desaparecidas (resolución A/RES/80/301, 2026). Déjanos tu correo y te contamos cómo se usan los donativos.</span><span class="en">The UN General Assembly proclaimed it the International Day of Recognition for Women Searchers of Missing Persons (resolution A/RES/80/301, 2026). Leave your email and we'll tell you how gifts are used.</span></p>
+  <h2 data-reveal><span class="es">Recibe noticias de Brújula</span><span class="en">Get news from Brújula</span></h2>
+  <p class="sub" data-reveal style="--d:1"><span class="es">Déjanos tu correo y te contamos cómo se usan los donativos.</span><span class="en">Leave your email and we'll tell you how gifts are used.</span></p>
   <form id="nl" data-reveal style="--d:2;max-width:520px;margin:30px 0 0;display:flex;gap:10px;flex-wrap:wrap"><input type="checkbox" name="botcheck" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="nl-e" class="sr"><span class="es">Correo</span><span class="en">Email</span></label><input id="nl-e" type="email" required autocomplete="email" placeholder="email@ejemplo.com" style="flex:1 1 230px;border-radius:999px"><button class="btn p" type="submit"><span class="es">Avísame</span><span class="en">Notify me</span></button>
    <div class="msg" id="nl-ok" role="status" aria-live="polite" style="flex-basis:100%;text-align:left"><b><span class="es">Se abrió tu correo.</span><span class="en">Your email app opened.</span></b> <span class="es">Revisa el mensaje y pulsa enviar. Si no se abrió, escríbenos a <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span><span class="en">Check the message and press send. If it didn't open, write to <a href="mailto:brujula.familia@gmail.com">brujula.familia@gmail.com</a>.</span></div></form>
-  
-  <p class="src" style="margin-top:6px"><span class="es">Fuente:</span><span class="en">Source:</span> <a href="https://news.un.org/es/story/2026/09/1541997" target="_blank" rel="noopener">Noticias ONU, sep 2026 (resolución A/RES/80/301)</a></p>
  </div></div>
 </section>
 
