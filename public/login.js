@@ -11,7 +11,7 @@ const when = t => new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-GB', { d
 const day = t => new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(t);
 
 let me = null, tab = 'home', cache = {}, run = 0;
-const TABS = { home: () => T('Resumen', 'Overview'), gifts: () => T('Donativos', 'Donations'), monthly: () => T('Mensuales', 'Monthly'), forms: () => T('Mensajes', 'Messages'), site: () => T('Sitio web', 'Website') };
+const TABS = { home: () => T('Resumen', 'Overview'), gifts: () => T('Donativos', 'Donations'), monthly: () => T('Mensuales', 'Monthly'), forms: () => T('Mensajes', 'Messages'), voices: () => T('Testimonios', 'Testimonies'), site: () => T('Sitio web', 'Website') };
 
 async function api(path, data) {
   const r = await fetch('/api/admin/' + path, data ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) } : {});
@@ -62,11 +62,11 @@ function sub(s) {
       el('div', 'small', link(s.link, T('Ver en Stripe', 'Open in Stripe')))));
 }
 
-const KIND = { contact: () => T('Contacto', 'Contact'), testimony: () => T('Testimonio', 'Testimony'), news: () => T('Quiere noticias', 'Wants news') };
+const KIND = { contact: () => T('Contacto', 'Contact'), news: () => T('Quiere noticias', 'Wants news') };
 function message(m, full) {
-  const f = m.fields, text = f.Mensaje || f.Testimonio;
+  const f = m.fields, text = f.Mensaje;
   const li = el('li', '',
-    el('div', '', el('b', '', f.Nombre || f.Correo || f.Firma || T('Sin firma', 'Unsigned')),
+    el('div', '', el('b', '', f.Nombre || f.Correo),
       el('div', 'mute small', [when(m.at), f.Soy].filter(Boolean).join(' · ')),
       f.Nombre && f.Correo && el('div', 'small', link('mailto:' + f.Correo, f.Correo))),
     el('div', 'r', !m.read && tag(T('Nuevo', 'New'), 'new'), tag(KIND[m.kind]())));
@@ -74,19 +74,33 @@ function message(m, full) {
   if (full) li.append(el('div', 'acts',
     f.Correo && link('mailto:' + f.Correo, T('Responder', 'Reply'), 'btn s'),
     button(m.read ? T('Marcar como nuevo', 'Mark as new') : T('Marcar como leído', 'Mark as read'), 's', b => change(b, 'forms/read', { id: m.id, read: !m.read })),
-    // Two presses instead of a pop-up: the first one asks, the second one deletes.
-    button(T('Borrar', 'Delete'), 's d', b => { if (b.dataset.sure) return change(b, 'forms/delete', { id: m.id }); b.dataset.sure = 1; b.textContent = T('¿Borrar para siempre?', 'Delete forever?'); })));
+    remove(m.id)));
   return li;
+}
+// Two presses instead of a pop-up: the first one asks, the second one deletes.
+const remove = id => button(T('Borrar', 'Delete'), 's d', b => { if (b.dataset.sure) return change(b, 'forms/delete', { id }); b.dataset.sure = 1; b.textContent = T('¿Borrar para siempre?', 'Delete forever?'); });
+
+const ROLE = { fam: () => T('Familiar de una persona desaparecida', 'Relative of a missing person'), vol: () => T('Voluntaria o voluntario', 'Volunteer'), don: () => T('Donante', 'Donor'), ally: () => T('Organización aliada', 'Partner organization'), oth: () => T('Testimonio', 'Testimony') };
+function voice(v) {
+  const decide = (text, cls, status) => button(text, cls, b => change(b, 'testimonies/decide', { id: v.id, status }));
+  const quote = el('p', 'text', v.text);
+  return el('li', 'one', quote,
+    el('div', '', el('b', '', v.sig || ROLE[v.role]()), el('div', 'mute small', [v.sig && ROLE[v.role](), T('Enviado ', 'Sent ') + when(v.at)].filter(Boolean).join(' · '))),
+    el('div', 'acts',
+      v.status !== 'approved' && decide(T('Aprobar y publicar', 'Approve and publish'), 's p', 'approved'),
+      v.status === 'approved' && decide(T('Quitar del sitio', 'Take off the website'), 's', null),
+      !v.status && decide(T('Rechazar', 'Reject'), 's', 'rejected'),
+      remove(v.id)));
 }
 async function change(b, path, data) {
   b.disabled = true;
-  try { await api(path, data); delete cache.forms; show(); } catch { b.disabled = false; b.textContent = T('No se pudo. Reintentar', 'Failed. Try again'); }
+  try { await api(path, data); delete cache.forms; delete cache.testimonies; show(); } catch { b.disabled = false; b.textContent = T('No se pudo. Reintentar', 'Failed. Try again'); }
 }
 
 // ---------- pages ----------
 const VIEWS = {
   async home() {
-    const [p, m, b, f] = await Promise.all(['payments', 'monthly', 'money', 'forms'].map(x => safe(get(x))));
+    const [p, m, b, f, v] = await Promise.all(['payments', 'monthly', 'money', 'forms', 'testimonies'].map(x => safe(get(x))));
     const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     const ok = p.failed ? [] : p.items.filter(paid), net = g => g.amount - g.refunded, cur = g => g.currency;
     const active = m.failed ? [] : m.items.filter(s => s.status === 'active');
@@ -95,7 +109,7 @@ const VIEWS = {
         p.failed ? el('div', 'card', failed(p)) : stat(T('Recibido este mes', 'Received this month'), sums(ok.filter(g => g.at >= start), net, cur)),
         p.failed ? null : stat(p.more ? T('Recibido (últimos 500 pagos)', 'Received (latest 500 payments)') : T('Recibido en total', 'Received in total'), sums(ok, net, cur), ok.length + T(' donativos, antes de comisiones', ' donations, before fees')),
         m.failed ? el('div', 'card', failed(m)) : stat(T('Donantes mensuales', 'Monthly donors'), [String(active.length)], sums(active, s => s.amount, cur).join(' + ')),
-        f.failed ? el('div', 'card', failed(f)) : stat(T('Mensajes nuevos', 'New messages'), [String(f.unread)], f.total + T(' en total', ' in total'))),
+        f.failed ? el('div', 'card', failed(f)) : stat(T('Mensajes nuevos', 'New messages'), [String(f.unread)], v.failed ? '' : v.items.filter(x => !x.status).length + T(' testimonios por aprobar', ' testimonies to approve'))),
       el('div', 'two',
         el('section', 'card', el('div', 'head', el('h2', '', T('Últimos donativos', 'Latest donations')), button(T('Ver todos', 'See all'), 's', () => go('gifts'))), p.failed ? failed(p) : list(p.items.slice(0, 5), gift, T('Todavía no hay donativos.', 'No donations yet.'))),
         el('section', 'card', el('div', 'head', el('h2', '', T('Últimos mensajes', 'Latest messages')), button(T('Ver todos', 'See all'), 's', () => go('forms'))), f.failed ? failed(f) : list(f.items.slice(0, 5), x => message(x), T('Todavía no hay mensajes.', 'No messages yet.')))),
@@ -128,6 +142,15 @@ const VIEWS = {
     return [el('section', 'card', el('div', 'head', el('h2', '', T('Mensajes del sitio', 'Messages from the website')), el('span', 'mute', f.unread + T(' nuevos de ', ' new of ') + f.total)),
       list(f.items, m => message(m, true), T('Todavía no hay mensajes. Los que llegaron antes de este panel están en el correo.', 'No messages yet. Those sent before this panel existed are in the email inbox.')), older)];
   },
+  async voices() {
+    const all = (await get('testimonies')).items, part = (title, note, items, none) => el('section', 'card gap', el('h2', '', title), el('p', 'mute small', note), list(items, voice, none));
+    const no = all.filter(v => v.status === 'rejected');
+    return [
+      part(T('Por aprobar', 'Waiting for approval'), T('Nada se publica sin tu aprobación. No apruebes textos con nombres, lugares, fechas o detalles de casos.', 'Nothing is published without your approval. Do not approve texts with names, places, dates or case details.'), all.filter(v => !v.status), T('No hay testimonios por aprobar.', 'No testimonies waiting.')),
+      part(T('Publicados', 'Published'), T('Se ven en la página de Transparencia. Un cambio puede tardar un minuto.', 'Shown on the Transparency page. A change can take a minute.'), all.filter(v => v.status === 'approved'), T('Todavía no hay testimonios publicados.', 'No published testimonies yet.')),
+      no.length && part(T('Rechazados', 'Rejected'), T('Solo se ven aquí.', 'Only visible here.'), no, ''),
+    ];
+  },
   async site() {
     const s = await get('site'), a = s.account, d = s.data || {}, yes = (ok, t, f) => tag(ok ? t : f, ok ? 'good' : 'bad');
     const row = (k, v) => el('li', '', el('span', '', k), el('span', 'r', v));
@@ -144,7 +167,6 @@ const VIEWS = {
           row(T('Entregado a colectivos', 'Given to collectives'), usd(d.distributedToCollectives)),
           row(T('Apoyo profesional', 'Professional support'), usd(d.professionalSupport)),
           row(T('Gastos de operación', 'Running costs'), usd(d.operatingExpenses)),
-          row(T('Testimonios publicados', 'Published testimonies'), String((d.testimonies || []).length)),
           row(T('Última actualización', 'Last updated'), d.asOf || '—')))),
       el('div', 'two',
         el('section', 'card', el('h2', '', T('Entradas al panel', 'Panel sign-ins')), list(s.signins, x => el('li', '', el('span', '', x.name || T('Usuario desconocido', 'Unknown user'), el('div', 'mute small', [when(x.at), x.country].filter(Boolean).join(' · '))), el('span', 'r', x.ok ? tag(T('Entró', 'Signed in'), 'good') : tag(T('Contraseña incorrecta', 'Wrong details'), 'bad'))), '—')),

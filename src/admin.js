@@ -36,12 +36,18 @@ function network(ip) {
   return full.slice(0, 4).join(':');
 }
 
+const ROLES = ['fam', 'vol', 'don', 'ally', 'oth'];
+function publicParts(fields) {
+  const f = JSON.parse(fields);
+  return { text: f.Testimonio || '', sig: f.Firma && f.Firma !== '—' ? f.Firma : '', role: ROLES.includes(f.Rol) ? f.Rol : 'oth' };
+}
+
 export class AdminStore extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec(`
-      CREATE TABLE IF NOT EXISTS forms (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, fields TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS forms (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, fields TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0, status TEXT, decided INTEGER);
       CREATE TABLE IF NOT EXISTS hits (at INTEGER NOT NULL, what TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS hits_what ON hits (what, at);
       CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
@@ -95,11 +101,20 @@ export class AdminStore extends DurableObject {
     return true;
   }
   forms(before) {
-    const rows = this.sql.exec('SELECT * FROM forms WHERE id < ? ORDER BY id DESC LIMIT 101', before || Number.MAX_SAFE_INTEGER).toArray();
-    const n = this.sql.exec('SELECT COUNT(*) total, COALESCE(SUM(read = 0), 0) unread FROM forms').one();
+    const rows = this.sql.exec("SELECT * FROM forms WHERE kind <> 'testimony' AND id < ? ORDER BY id DESC LIMIT 101", before || Number.MAX_SAFE_INTEGER).toArray();
+    const n = this.sql.exec("SELECT COUNT(*) total, COALESCE(SUM(read = 0), 0) unread FROM forms WHERE kind <> 'testimony'").one();
     return { ...n, more: rows.length > 100, items: rows.slice(0, 100).map(r => ({ ...r, fields: JSON.parse(r.fields) })) };
   }
   markForm(id, read) { this.sql.exec('UPDATE forms SET read = ? WHERE id = ?', read ? 1 : 0, id); }
+  // Testimonies wait here until someone signed in approves them. Only approved ones are ever public.
+  testimonies() {
+    return this.sql.exec("SELECT id, at, status, decided, fields FROM forms WHERE kind = 'testimony' ORDER BY id DESC LIMIT 300").toArray().map(({ fields, ...r }) => ({ ...r, ...publicParts(fields) }));
+  }
+  published() {
+    return this.sql.exec("SELECT decided, fields FROM forms WHERE kind = 'testimony' AND status = 'approved' ORDER BY decided DESC LIMIT 100").toArray()
+      .map(r => ({ ...publicParts(r.fields), at: new Date(r.decided).toISOString().slice(0, 10) }));
+  }
+  decide(id, status) { this.sql.exec("UPDATE forms SET status = ?, decided = ? WHERE id = ? AND kind = 'testimony'", status, Date.now(), id); }
   deleteForm(id) { this.sql.exec('DELETE FROM forms WHERE id = ?', id); }
 }
 
@@ -118,7 +133,7 @@ async function body(request, max = 20000) {
 
 // ---------- Public: the website's three forms also save a copy here ----------
 const KINDS = { Contacto: 'contact', Testimonio: 'testimony', 'Avísame': 'news' };
-const FIELDS = { Nombre: 120, Correo: 200, Soy: 80, Firma: 60, Mensaje: 5000, Testimonio: 1500, Idioma: 5, Consentimiento: 300 };
+const FIELDS = { Nombre: 120, Correo: 200, Soy: 80, Firma: 60, Mensaje: 5000, Testimonio: 1500, Rol: 4, Idioma: 5, Consentimiento: 300 };
 export async function saveForm(request, env) {
   if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
   const b = await body(request);
@@ -129,6 +144,11 @@ export async function saveForm(request, env) {
   if (!fields.Correo && !fields.Testimonio) return json({ error: 'bad_request' }, 400);
   const ok = await store(env).addForm(kind, fields, request.headers.get('cf-connecting-ip'));
   return ok ? json({ ok: true }) : json({ error: 'limit' }, 429);
+}
+
+// Public: approved testimonies, shown on /transparencia.
+export async function publicTestimonies(env) {
+  return json({ testimonies: await store(env).published() }, 200, { 'cache-control': 'public, max-age=60' });
 }
 
 // ---------- Stripe, read only ----------
@@ -219,10 +239,16 @@ export async function adminApi(request, env, url, stripe) {
     if (!Number.isInteger(id)) return json({ error: 'bad_request' }, 400);
     if (path === 'forms/read') { await db.markForm(id, !!b.read); return json({ ok: true }); }
     if (path === 'forms/delete') { await db.deleteForm(id); return json({ ok: true }); }
+    if (path === 'testimonies/decide') {
+      if (!['approved', 'rejected', null].includes(b.status)) return json({ error: 'bad_request' }, 400);
+      await db.decide(id, b.status);
+      return json({ ok: true });
+    }
     return json({ error: 'not_found' }, 404);
   }
   if (path === 'me') return json({ name: me.name });
   if (path === 'forms') return json(await db.forms(Number(url.searchParams.get('before')) || 0));
+  if (path === 'testimonies') return json({ items: await db.testimonies() });
   if (path === 'site') return json(await site(request, env, stripe));
   const view = { payments, monthly, money }[path];
   if (!view) return json({ error: 'not_found' }, 404);

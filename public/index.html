@@ -2875,7 +2875,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=txt.value.tr
  if(risky(t+' '+sig)){say(T('Quita teléfonos, correos o enlaces: no los publicamos por seguridad.','Please remove phone numbers, emails or links: we never publish them, for safety.'),'bad');txt.focus();return}
  if(!$('ts-consent').checked){say(T('Marca la casilla de consentimiento para enviarlo.','Tick the consent box to send it.'),'bad');$('ts-consent').focus();return}
  if((!db||!me)&&window.__sendForm){const r=ROLE[role]||ROLE.oth,b=$('ts-go');b.disabled=true;say(T('Enviando…','Sending…'));
-  const res=await window.__sendForm(form,'Testimonio para revisión',{Tipo:'Testimonio (revisar antes de publicar)',Soy:T(r[0],r[1]),Firma:sig||'—',Testimonio:t,Consentimiento:'Acepta que se publique sin su nombre si el equipo lo aprueba; puede pedir que se retire.'});b.disabled=false;
+  const res=await window.__sendForm(form,'Testimonio para revisión',{Tipo:'Testimonio (revisar antes de publicar)',Soy:T(r[0],r[1]),Rol:role,Firma:sig||'—',Testimonio:t,Consentimiento:'Acepta que se publique sin su nombre si el equipo lo aprueba; puede pedir que se retire.'});b.disabled=false;
   if(res==='ok'){form.reset();cnt.textContent='0 / 1200';say(T('Gracias. Lo recibimos y lo revisaremos antes de publicarlo.','Thank you. We received it and will review it before publishing.'),'good');return}
   if(res==='err'){say(T('No pudimos enviarlo ahora. Inténtalo de nuevo más tarde.','We could not send it right now. Please try again later.'),'bad');return}}
  if(!db||!me){const r=ROLE[role]||ROLE.oth;location.href='mailto:brujula.familia@gmail.com?subject='+encodeURIComponent(T('Testimonio para revisión','Testimony for review'))+'&body='+encodeURIComponent(T('Soy: ','I am: ')+T(r[0],r[1])+'\n'+T('Firma: ','Signature: ')+(sig||'—')+'\n\n'+t+'\n\n'+T('Acepto que se publique sin mi nombre si el equipo lo aprueba.','I agree it may be published without my name if the team approves it.'));say(T('Se abrió tu correo con el testimonio. Revísalo y pulsa enviar; lo revisaremos antes de publicarlo.','Your email app opened with the testimony. Check it and press send; we will review it before publishing.'),'good');return}
@@ -2885,7 +2885,8 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=txt.value.tr
  finally{b.disabled=false}});
 addEventListener('bj-lang',()=>{renderList();renderQ()});new MutationObserver(()=>{renderList();renderQ()}).observe(R,{attributes:true,attributeFilter:['data-l']});
 (async()=>{const tm=setTimeout(()=>{if(state==='load'){state='off';renderList()}},10000);
- try{if(!window.claude||!claude.use){try{const j=await fetch('/site-data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(j&&Array.isArray(j.testimonies))pub=j.testimonies.filter(x=>x&&typeof x.text==='string')}catch(e){}clearTimeout(tm);state='off';renderList();return}
+ try{if(!window.claude||!claude.use){/* approved in the private panel (/login) first, then any listed by hand in site-data.json */
+  const got=await Promise.all(['/api/testimonies','/site-data.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));pub=got.flatMap(j=>j&&Array.isArray(j.testimonies)?j.testimonies:[]).filter(x=>x&&typeof x.text==='string');clearTimeout(tm);state='off';renderList();return}
   db=await claude.use('db');const user=await claude.use('user');if(!db){state='off';renderList();return}
   try{me=user?await user.id():null}catch(e){}
   try{admin=user?!!(await user.canEdit()):false}catch(e){}
